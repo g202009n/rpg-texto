@@ -18,26 +18,26 @@ class inimigo {
     
     public:
     // getters
-    short inimigoGetterDano();
-    short inimigoGetterVida();
-    short inimigoGetterDefesa();
-    short inimigoGetterNivel();
-    string inimigoGetterNome();
-    string inimigoGetterDescricao();
-    short inimigoGetterRaridade();
-    short inimigoGetterExpDrop();
+    short inimigoGetterDano() const;
+    short inimigoGetterVida() const;
+    short inimigoGetterDefesa() const;
+    short inimigoGetterNivel() const;
+    string inimigoGetterNome() const;
+    string inimigoGetterDescricao() const;
+    short inimigoGetterRaridade() const;
+    short inimigoGetterExpDrop() const;
 
-    virtual short inimigoOvertimeGetterChanceOvertime();
-    virtual short inimigoOvertimeGetterDanoOvertime();
+    virtual short inimigoOvertimeGetterChanceOvertime() const;
+    virtual short inimigoOvertimeGetterDanoOvertime() const;
 
-    virtual short inimigoBossGetterChanceAtaqueSecundario();
-    virtual short inimigoBossGetterDanoAtaqueSecundario();
-    virtual short inimigoBossGetterAtaqueSecundarioChanceOvertime();
-    virtual short inimigoBossGetterAtaqueSecundarioDanoOvertime();
-    virtual short inimigoBossGetterChanceStun();
-    virtual short inimigoBossGetterChanceDesviar();
-    virtual short inimigoBossGetterChanceDefender();
-    virtual short inimigoBossGetterEscudo();
+    virtual short inimigoBossGetterChanceAtaqueSecundario() const;
+    virtual short inimigoBossGetterDanoAtaqueSecundario() const;
+    virtual short inimigoBossGetterAtaqueSecundarioChanceOvertime() const;
+    virtual short inimigoBossGetterAtaqueSecundarioDanoOvertime() const;
+    virtual short inimigoBossGetterChanceStun() const;
+    virtual short inimigoBossGetterChanceDesviar() const;
+    virtual short inimigoBossGetterChanceDefender() const;
+    virtual short inimigoBossGetterEscudo() const;
 
 
     // setters
@@ -84,8 +84,8 @@ class inimigo_overtime : public inimigo {
 
     public:
     // getters
-    short inimigoOvertimeGetterChanceOvertime() override;
-    short inimigoOvertimeGetterDanoOvertime() override;
+    short inimigoOvertimeGetterChanceOvertime() const override;
+    short inimigoOvertimeGetterDanoOvertime() const override;
 
     // setters
     void inimigoOvertimeSetterChanceOvertime(short valor) override;
@@ -115,14 +115,14 @@ class inimigo_boss : public inimigo_overtime {
     
     public:
     // getters
-    short inimigoBossGetterChanceAtaqueSecundario() override;
-    short inimigoBossGetterDanoAtaqueSecundario() override;
-    short inimigoBossGetterAtaqueSecundarioChanceOvertime() override;
-    short inimigoBossGetterAtaqueSecundarioDanoOvertime() override;
-    short inimigoBossGetterChanceStun() override;
-    short inimigoBossGetterChanceDesviar() override;
-    short inimigoBossGetterChanceDefender() override;
-    short inimigoBossGetterEscudo() override;
+    short inimigoBossGetterChanceAtaqueSecundario() const override;
+    short inimigoBossGetterDanoAtaqueSecundario() const override;
+    short inimigoBossGetterAtaqueSecundarioChanceOvertime() const override;
+    short inimigoBossGetterAtaqueSecundarioDanoOvertime() const override;
+    short inimigoBossGetterChanceStun() const override;
+    short inimigoBossGetterChanceDesviar() const override;
+    short inimigoBossGetterChanceDefender() const override;
+    short inimigoBossGetterEscudo() const override;
 
     // setters
     void inimigoBossSetterChanceAtaqueSecundario(short valor) override;

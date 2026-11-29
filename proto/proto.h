@@ -1,8 +1,10 @@
 #pragma once
 #include "../util/util.h"
+#include <vector>
 
 class inimigo;
 class arma;
+class bullshit;
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -21,9 +23,9 @@ class protogen {
 
     arma *arma_equipada = nullptr;
     string *armadura_equipada;
-    std::vector<string> mochila;
     short tamanho_mochila = 5;
-    string bullshit_bag[3];
+    // std::vector</*colocar items*/> mochila();
+    std::vector<bullshit> bullshit_bag; // reserver 3 de espaço
     short exp = 0;
 
     short inimigos_abatidos = 0;
@@ -31,21 +33,22 @@ class protogen {
 
     public:
     // getters
-    string protogenGetterNome();
-    short protogenGetterVidaInicial();
-    short protogenGetterVida();
-    short protogenGetterEscudo();
-    short protogenGetterAgilidade();
-    short protogenGetterNivel();
-    Classe protogenGetterClasse();
-    short protogenGetterVariavelClasse();
-    short protogenGetterTamanhoMochila();
-    string protogenGetterArma();
-    string protogenGetterArmadura();
-    inimigo getterInimigoAtual();
+    string protogenGetterNome() const;
+    short protogenGetterVidaInicial() const;
+    short protogenGetterVida() const;
+    short protogenGetterEscudo() const;
+    short protogenGetterAgilidade() const;
+    short protogenGetterNivel() const;
+    Classe protogenGetterClasse() const;
+    short protogenGetterVariavelClasse() const;
+    short protogenGetterTamanhoMochila() const;
+    string protogenGetterArma() const;
+    string protogenGetterArmadura() const;
+    inimigo getterInimigoAtual() const;
 
-    void protogenPrint();
-    void protogenMochilaPrint(string lista);
+    void protogenPrint() const;
+    void protogenMochilaPrint() const;
+    void protogenBullshitBagPrint() const;
 
     // setters
     void protogenSetterVidaInicial(short valor);
@@ -61,18 +64,18 @@ class protogen {
     void protogenMochilaSetter(short posicao, string item);
 
     // ações
-    short bater(short agilidade, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
-    short defender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
-    void inspecionarPersonagem();
-    void inspecionarInimigo(inimigo& ini);
-    void usarItem();
-    void pegarArma(/*colocar arma*/);
-    void pegarArmadura(/*colocar armadura*/);
-    void pegarItem(short tamanho_mochila);
-    void descartarItem();
-    void inspecionarItem(/*colocar item*/);
+    void protogenBater(const arma *arma_equipada, inimigo *ini);
+    short protogenDefender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
+    void protogenInspecionarPersonagem();
+    void protogenInspecionarInimigo(inimigo& ini);
+    void protogenUsarItem();
+    void protogenPegarArma(/*colocar arma*/);
+    void protogenPegarArmadura(/*colocar armadura*/);
+    void protogenPegarItem();
+    void protogenDescartarItem();
+    void protogenInspecionarItem(/*colocar item*/);
     void protogenSubirDeNivel(inimigo& ini);
-    void fugir();
+    void protogenFugir();
 
     // outros
     static protogen escolherClasse();

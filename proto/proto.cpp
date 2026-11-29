@@ -2,45 +2,47 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <algorithm>
+#include <string>
 
 //getters
-string protogen::protogenGetterNome() {
+string protogen::protogenGetterNome() const {
     return nome_proto;
 }
 
-short protogen::protogenGetterVidaInicial() {
+short protogen::protogenGetterVidaInicial() const {
     return vida_inicial_proto;
 }
 
-short protogen::protogenGetterVida() {
+short protogen::protogenGetterVida() const {
     return vida_proto;
 }
 
-short protogen::protogenGetterEscudo() {
+short protogen::protogenGetterEscudo() const {
     return escudo_proto;
 }
 
-short protogen::protogenGetterAgilidade() {
+short protogen::protogenGetterAgilidade() const {
     return agilidade;
 }
 
-short protogen::protogenGetterNivel() {
+short protogen::protogenGetterNivel() const {
     return nivel_proto;
 }
 
-Classe protogen::protogenGetterClasse() {
+Classe protogen::protogenGetterClasse() const {
     return classe;
 }
 
-short protogen::protogenGetterVariavelClasse() {
+short protogen::protogenGetterVariavelClasse() const {
     return variavel_classe;
 }
 
-short protogen::protogenGetterTamanhoMochila() {
+short protogen::protogenGetterTamanhoMochila() const {
     return tamanho_mochila;
 }
 
-void protogen::protogenPrint() {
+void protogen::protogenPrint() const {
     cout << nome_proto;
     cout << "   vida: " << vida_proto;
     cout << "   escudo: " << escudo_proto;
@@ -66,12 +68,13 @@ void protogen::protogenPrint() {
     }
 }
 
-void protogen::protogenMochilaPrint(string lista) {
-    for (short i = 0; i < sizeof(lista)/sizeof(string); i++) {
-        cout << i+1 << "- " << mochila[i];
-    }
-}
+// void protogen::protogenMochilaPrint() const {
 
+// }
+
+void protogen::protogenBullshitBagPrint() const {
+    // fazer o print da bullshit bag
+}
 
 // setters
 void protogen::protogenSetterVidaInicial(short valor) {
@@ -112,7 +115,7 @@ void protogenSetterArmadura(/*armadura aqui*/) {
 
 // talvez precise arruma mais tarde
 void protogen::protogenMochilaSetter(short posicao, string item) {
-    mochila[posicao] = item;
+    // fazer o print da mochila
 }
 
 
@@ -140,6 +143,15 @@ void protogen::randomizarInimigo(inimigo& ini) {
     }
 }
 
+void protogen::protogenBater(const arma *arma_equipada, inimigo *ini) {
+    switch(classe) {
+        case silly:
+            ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor(arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2))));
+            break;
+        case random_bullshit:
+            // continuar o codigo de bater
+    }
+}
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 

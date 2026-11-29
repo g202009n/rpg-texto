@@ -63,62 +63,62 @@ const lixo hudson_hornet(11, "hudson hornet", "um carro",1, 13, 12, 7);
 
 
 // getters
-short arma::armaGetterDano() {
+short arma::armaGetterDano() const {
     return dano_arma;
 }
 
-string arma::armaGetterNome() {
+string arma::armaGetterNome() const {
     return nome_arma;
 }
 
-string arma::armaGetterDescicao() {
+string arma::armaGetterDescicao() const {
     return descricao_arma;
 }
 
-short arma::armaGetterRaridade() {
+short arma::armaGetterRaridade() const {
     return raridade_arma;
 }
 
-short melees::armaGetterPeso() {
+short melees::armaGetterPeso() const {
     return peso_arma;
 }
 
-short melees::armaGetterProtecao() {
+short melees::armaGetterProtecao() const {
     return protecao_arma;
 }
 
-short bullshit::armaGetterPrecoBullshit() {
+short bullshit::armaGetterPrecoBullshit() const {
     return preco_bullshit_arma;
 }
 
-short bullshit::armaGetterChanceOvertime() {
+short bullshit::armaGetterChanceOvertime() const {
     return chance_stun_arma;
 }
 
-short bullshit::armaGetterDanoOvertime() {
+short bullshit::armaGetterDanoOvertime() const {
     return dano_overtime_arma;
 }
 
-short bullshit::armaGetterChanceStun() {
+short bullshit::armaGetterChanceStun() const {
     return chance_stun_arma;
 }
 
-short rifle_de_precisao::armaGetterPeso() {
+short rifle_de_precisao::armaGetterPeso() const {
     return peso_arma;
 }
 
-short rifle_de_precisao::armaGetterPrecisao() {
+short rifle_de_precisao::armaGetterPrecisao() const {
     return precisao_arma;
 }
 
-short lixo::armaGetterProtecao() {
+short lixo::armaGetterProtecao() const {
     return protecao_arma;
 }
 
-short lixo::armaGetterPoluicao() {
+short lixo::armaGetterPoluicao() const {
     return poluicao_arma;
 }
 
-short lixo::armaGetterIntoxicacao() {
+short lixo::armaGetterIntoxicacao() const {
     return intoxicacao_arma;
 }

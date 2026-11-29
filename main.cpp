@@ -4,7 +4,10 @@
 #include "./proto/proto.h"
 
 int main() {
-    cout << "hello world";
+    protogen p = protogen::escolherClasse();
+
+    p.escolherClasse();
+    p.protogenPrint();
     
     return 0;
 }

@@ -10,10 +10,22 @@ class arma {
 
     public:
     // getters
-    virtual short armaGetterDano();
-    virtual string armaGetterNome();
-    virtual string armaGetterDescicao();
-    virtual short armaGetterRaridade();
+    virtual short armaGetterDano() const;
+    virtual string armaGetterNome() const;
+    virtual string armaGetterDescicao() const;
+    virtual short armaGetterRaridade() const;
+    
+
+    // metodos de subclasses
+    virtual short armaGetterPeso() const;
+    virtual short armaGetterProtecao() const;
+    virtual short armaGetterPrecoBullshit() const;
+    virtual short armaGetterChanceOvertime() const;
+    virtual short armaGetterDanoOvertime() const;
+    virtual short armaGetterChanceStun() const;
+    virtual short armaGetterPrecisao() const;
+    virtual short armaGetterPoluicao() const;
+    virtual short armaGetterIntoxicacao() const;
         
     arma() = default; // criado apenas para conseguir declara arma na hora de escolher a classe
     arma(short dano_arma, string nome_arma, string descricao_arma, short raridade_arma);
@@ -27,8 +39,8 @@ class melees : public arma {
     public:
 
     // getters
-    short armaGetterPeso();
-    short armaGetterProtecao();
+    short armaGetterPeso() const override;
+    short armaGetterProtecao() const override;
         
     melees (short dano_arma, string nome_arma, string descricao_arma, short raridade_arma, short peso_arma, short protecao_arma);
 };
@@ -49,10 +61,10 @@ class bullshit : public arma {
     public:
 
     //getters
-    short armaGetterPrecoBullshit();
-    short armaGetterChanceOvertime();
-    short armaGetterDanoOvertime();
-    short armaGetterChanceStun();
+    short armaGetterPrecoBullshit() const override;
+    short armaGetterChanceOvertime() const override;
+    short armaGetterDanoOvertime() const override;
+    short armaGetterChanceStun() const override;
 
     bullshit(short dano_arma, string nome_arma, string _arma, short raridade_arma, short preco_bullshit_arma, short chance_overime_arma, short dano_overtime_arma, short chance_stun_arma);
 };
@@ -72,8 +84,8 @@ class rifle_de_precisao : public arma {
     public:
 
     // getters
-    short armaGetterPeso();
-    short armaGetterPrecisao();
+    short armaGetterPeso() const override;
+    short armaGetterPrecisao() const override;
 
     rifle_de_precisao(short dano_arma, string nome_arma, string descricao_arma, short raridade_arma, short peso_arma, short precicao_arma);
 };
@@ -93,9 +105,9 @@ class lixo : public arma {
     public:
 
     // getters
-    short armaGetterProtecao();
-    short armaGetterPoluicao();// quanto ganha após sair de combate
-    short armaGetterIntoxicacao();
+    short armaGetterProtecao() const override;
+    short armaGetterPoluicao() const override;// quanto ganha após sair de combate
+    short armaGetterIntoxicacao() const override;
 
     lixo(short dano_arma, string nome_arma, string descricao_arma, short raridade_arma, short protecao_arma, short poluicao_arma, short intoxicacao_arma);
 };

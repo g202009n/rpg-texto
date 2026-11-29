@@ -51,75 +51,75 @@ inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 1
 // funções
 
 // getters
-short inimigo::inimigoGetterDano() {
+short inimigo::inimigoGetterDano() const {
     return dano_ini;
 }
 
-short inimigo::inimigoGetterVida() {
+short inimigo::inimigoGetterVida() const {
     return vida_ini;
 }
 
-short inimigo::inimigoGetterDefesa() {
+short inimigo::inimigoGetterDefesa() const {
     return defesa_ini;
 }
 
-short inimigo::inimigoGetterNivel() {
+short inimigo::inimigoGetterNivel() const {
     return nivel_ini;
 }
 
-string inimigo::inimigoGetterNome() {
+string inimigo::inimigoGetterNome() const {
     return nome_ini;
 }
 
-string inimigo::inimigoGetterDescricao() {
+string inimigo::inimigoGetterDescricao() const {
     return descricao_ini;
 }
 
-short inimigo::inimigoGetterRaridade() {
+short inimigo::inimigoGetterRaridade() const {
     return raridade_ini;
 }
 
-short inimigo::inimigoGetterExpDrop() {
+short inimigo::inimigoGetterExpDrop() const {
     return exp_drop_ini;
 }
 
-short inimigo_overtime::inimigoOvertimeGetterChanceOvertime() {
+short inimigo_overtime::inimigoOvertimeGetterChanceOvertime() const {
     return chance_dano_overtime_ini;
 }
 
-short inimigo_overtime::inimigoOvertimeGetterDanoOvertime() {
+short inimigo_overtime::inimigoOvertimeGetterDanoOvertime() const {
     return dano_overtime_ini;
 }
 
-short inimigo_boss::inimigoBossGetterChanceAtaqueSecundario () {
+short inimigo_boss::inimigoBossGetterChanceAtaqueSecundario() const {
     return ataque_sec_ini.dano_ataque_secundario_ini;
 }
 
-short inimigo_boss::inimigoBossGetterDanoAtaqueSecundario () {
+short inimigo_boss::inimigoBossGetterDanoAtaqueSecundario() const {
     return ataque_sec_ini.dano_ataque_secundario_ini;
 }
 
-short inimigo_boss::inimigoBossGetterAtaqueSecundarioChanceOvertime () {
+short inimigo_boss::inimigoBossGetterAtaqueSecundarioChanceOvertime() const {
     return ataque_sec_ini.ataque_secundario_chance_overtime_ini;
 }
 
-short inimigo_boss::inimigoBossGetterAtaqueSecundarioDanoOvertime () {
+short inimigo_boss::inimigoBossGetterAtaqueSecundarioDanoOvertime() const {
     return ataque_sec_ini.ataque_secundario_dano_overtime_ini;
 }
 
-short inimigo_boss::inimigoBossGetterChanceStun () {
+short inimigo_boss::inimigoBossGetterChanceStun() const {
     return chance_de_stun_ini;
 }
 
-short inimigo_boss::inimigoBossGetterChanceDesviar() {
+short inimigo_boss::inimigoBossGetterChanceDesviar() const {
     return chance_de_desviar_ini;
 }
 
-short inimigo_boss::inimigoBossGetterChanceDefender() {
+short inimigo_boss::inimigoBossGetterChanceDefender() const {
     return chance_de_defender_ini;
 }
 
-short inimigo_boss::inimigoBossGetterEscudo() {
+short inimigo_boss::inimigoBossGetterEscudo() const {
     return escudo_ini;
 }
 
@@ -187,34 +187,34 @@ void inimigo_boss::inimigoBossSetterEscudo(short valor) {
 
 void inimigo::atualizarDadosInimigos(inimigo& ini) {
     ini.inimigoSetterNivel(p.protogenGetterNivel() + dado(3));
-    ini.inimigoSetterDano(ini.inimigoGetterDano() * floor(ini.inimigoGetterNivel() * 1.3));
-    ini.inimigoSetterVida(ini.inimigoGetterVida() * floor(ini.inimigoGetterNivel() * 1.3));
-    ini.inimigoSetterDefesa(ini.inimigoGetterDefesa() * floor(ini.inimigoGetterNivel() * 1.2));
-    ini.inimigoSetterExpDrop(ini.inimigoGetterExpDrop() * floor(ini.inimigoGetterNivel() * 1.3));
+    ini.inimigoSetterDano(ini.inimigoGetterDano() * std::floor(ini.inimigoGetterNivel() * 1.3));
+    ini.inimigoSetterVida(ini.inimigoGetterVida() * std::floor(ini.inimigoGetterNivel() * 1.3));
+    ini.inimigoSetterDefesa(ini.inimigoGetterDefesa() * std::floor(ini.inimigoGetterNivel() * 1.2));
+    ini.inimigoSetterExpDrop(ini.inimigoGetterExpDrop() * std::floor(ini.inimigoGetterNivel() * 1.3));
 
     if (inimigo_overtime *ini_over = dynamic_cast<inimigo_overtime*>(&ini)) {
-        ini.inimigoOvertimeSetterChanceOvertime(ini.inimigoOvertimeGetterChanceOvertime() * floor(ini.inimigoGetterNivel() * 1.2));
+        ini.inimigoOvertimeSetterChanceOvertime(ini.inimigoOvertimeGetterChanceOvertime() * std::floor(ini.inimigoGetterNivel() * 1.2));
         if (ini.inimigoOvertimeGetterChanceOvertime() > 100) {
             ini.inimigoOvertimeSetterDanoOvertime(100);
         }
-        ini.inimigoOvertimeSetterDanoOvertime(ini.inimigoOvertimeGetterDanoOvertime() * floor(ini.inimigoGetterNivel() * 1.2));
+        ini.inimigoOvertimeSetterDanoOvertime(ini.inimigoOvertimeGetterDanoOvertime() * std::floor(ini.inimigoGetterNivel() * 1.2));
     }
 
     if (inimigo_boss *ini_boss = dynamic_cast<inimigo_boss*>(&ini)) {
-        ini.inimigoBossSetterChanceAtaqueSecundario(ini.inimigoBossGetterChanceAtaqueSecundario() * floor(ini.inimigoGetterNivel() * 1.3));
+        ini.inimigoBossSetterChanceAtaqueSecundario(ini.inimigoBossGetterChanceAtaqueSecundario() * std::floor(ini.inimigoGetterNivel() * 1.3));
         if (ini.inimigoBossGetterChanceAtaqueSecundario() > 100) {
             ini.inimigoBossSetterChanceAtaqueSecundario(100);
         }
-        ini.inimigoBossSetterDanoAtaqueSecundario(ini.inimigoBossGetterDanoAtaqueSecundario() * floor(ini.inimigoGetterNivel() * 1.3));
-        ini.inimigoBossSetterChanceAtaqueSecundarioOvertime(ini.inimigoBossGetterChanceAtaqueSecundario() * floor(ini.inimigoGetterNivel() * 1.2));
+        ini.inimigoBossSetterDanoAtaqueSecundario(ini.inimigoBossGetterDanoAtaqueSecundario() * std::floor(ini.inimigoGetterNivel() * 1.3));
+        ini.inimigoBossSetterChanceAtaqueSecundarioOvertime(ini.inimigoBossGetterChanceAtaqueSecundario() * std::floor(ini.inimigoGetterNivel() * 1.2));
         if (ini.inimigoBossGetterAtaqueSecundarioChanceOvertime() > 100) {
             ini.inimigoBossSetterChanceAtaqueSecundarioOvertime(100);
         }
-        ini.inimigoBossSetterDanoAtaqueSecundarioOvertime(ini.inimigoBossGetterAtaqueSecundarioDanoOvertime() * floor(ini.inimigoGetterNivel() * 1.2));
-        ini.inimigoBossSetterChanceStun(ini.inimigoBossGetterChanceStun() * floor(ini.inimigoGetterNivel() * 1.05));
-        ini.inimigoBossSetterChanceDesviar(ini.inimigoBossGetterChanceDesviar() * floor(ini.inimigoGetterNivel() * 1.05));
-        ini.inimigoBossSetterChanceDefender(ini.inimigoBossGetterChanceDefender() * floor(ini.inimigoGetterNivel() * 1.15));
-        ini.inimigoBossSetterEscudo(ini.inimigoBossGetterEscudo() * floor(ini.inimigoGetterNivel() * 1.1));
+        ini.inimigoBossSetterDanoAtaqueSecundarioOvertime(ini.inimigoBossGetterAtaqueSecundarioDanoOvertime() * std::floor(ini.inimigoGetterNivel() * 1.2));
+        ini.inimigoBossSetterChanceStun(ini.inimigoBossGetterChanceStun() * std::floor(ini.inimigoGetterNivel() * 1.05));
+        ini.inimigoBossSetterChanceDesviar(ini.inimigoBossGetterChanceDesviar() * std::floor(ini.inimigoGetterNivel() * 1.05));
+        ini.inimigoBossSetterChanceDefender(ini.inimigoBossGetterChanceDefender() * std::floor(ini.inimigoGetterNivel() * 1.15));
+        ini.inimigoBossSetterEscudo(ini.inimigoBossGetterEscudo() * std::floor(ini.inimigoGetterNivel() * 1.1));
     }
 }
 

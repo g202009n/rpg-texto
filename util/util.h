@@ -5,6 +5,7 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
+#include <memory>
 
 using std::cout;
 using std::cin;
