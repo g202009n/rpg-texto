@@ -20,7 +20,7 @@
   //   "cwd": "$ZED_WORKTREE_ROOT",
   //   "hooks": ["create_worktree"]
     "label": "C++: Build and Run",
-    "command": "g++ main.cpp inimigos/*.cpp proto/*.cpp util/*.cpp -o programa.exe && ./programa.exe",
+    "command": "clang++ -o program.exe main.cpp armas/*.cpp inimigos/inimigos_clones/*.cpp inimigos/*.cpp proto/*.cpp util/*.cpp; if ($LASTEXITCODE -eq 0) {./program.exe}",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,

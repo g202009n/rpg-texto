@@ -67,7 +67,7 @@ class inimigo {
     void inimigoMorrer(protogen& p);
 
     // clone
-    virtual inimigo *clone() const;
+    virtual inimigo* clone() const;
 
     //outros
     void listaDeChances();
@@ -91,7 +91,7 @@ class inimigo_overtime : public inimigo {
     void inimigoOvertimeSetterDanoOvertime(short valor) override;
 
     // clone
-    inimigo *clone() const override;
+    inimigo_overtime *clone_overtime() const;
 
     inimigo_overtime(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini);
@@ -141,7 +141,7 @@ class inimigo_boss : public inimigo_overtime {
     void ataqueSecundario(inimigo_boss& boss);
 
     // clone
-    inimigo *clone() const override;
+    inimigo_boss* clone_boss() const;
 
     inimigo_boss (short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini, 

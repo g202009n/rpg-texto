@@ -43,9 +43,9 @@ inimigo_boss::inimigo_boss(short dano_ini, short vida_ini, short defesa_ini, str
         }
 }
 
-inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
-inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
-inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
+// inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
+// inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
+// inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
 
 
 // funções
@@ -223,14 +223,14 @@ void inimigo::atualizarDadosInimigos(inimigo& ini) {
 
 
 // clone
-inimigo *inimigo::clone() const {
+inimigo* inimigo::clone() const {
     return new inimigo(*this);
 }
 
-inimigo *inimigo_overtime::clone() const {
+inimigo_overtime* inimigo_overtime::clone_overtime() const {
     return new inimigo_overtime(*this);
 }
 
-inimigo *inimigo_boss::clone() const {
+inimigo_boss* inimigo_boss::clone_boss() const {
     return new inimigo_boss(*this);
 }
