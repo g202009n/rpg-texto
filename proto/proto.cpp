@@ -1,8 +1,7 @@
 // incompleto
 #include "proto.h"
-
-class arma;
-class inimigo;
+#include "../armas/armas.h"
+#include "../inimigos/inimigos.h"
 
 //getters
 string protogen::protogenGetterNome() {
@@ -144,7 +143,7 @@ void protogen::randomizarInimigo(inimigo& ini) {
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
-    short variavel_classe) {
+    short variavel_classe, arma *arma_equipada) {
     this->nome_proto = nome_proto;
     this-> vida_inicial_proto = vida_inicial_proto;
     vida_proto = vida_inicial_proto;
@@ -152,6 +151,7 @@ protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_pro
     this->agilidade = agilidade;
     this->classe = classe;
     this->variavel_classe = variavel_classe;
+    this->arma_equipada = arma_equipada;
 }
 
 protogen protogen::escolherClasse() {
@@ -165,6 +165,7 @@ protogen protogen::escolherClasse() {
     short agilidade;
     Classe c;
     short var_classe;
+    arma arma_inicial;
 
     cout << "qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\nR: ";
     do {
@@ -192,6 +193,7 @@ protogen protogen::escolherClasse() {
             agilidade = 15;
             c = silly;
             var_classe = 5;
+            arma_inicial = soco;
             cout << "a classe do seu protogem é silly" << std::endl;
             break;
         case 2:
@@ -200,6 +202,7 @@ protogen protogen::escolherClasse() {
             agilidade = 20;
             c = random_bullshit;
             var_classe = 15;
+            arma_inicial = tampa_de_garrafa;
             cout << "a classe do seu protogem é random bullshit" << std::endl;
             break;
         case 3:
@@ -208,6 +211,7 @@ protogen protogen::escolherClasse() {
             agilidade = 25;
             c = sniper;
             var_classe = 10;
+            arma_inicial = elastico;
             cout << "a classe do seu protogem é sniper" << std::endl;
             break;
         case 4:
@@ -216,6 +220,7 @@ protogen protogen::escolherClasse() {
             agilidade = 10;
             c = indeciso;
             var_classe = 25;
+            arma_inicial = sacola_plastica;
             cout << "a classe do seu personagem é indeciso" << std::endl;
             break;
         default:
@@ -223,7 +228,7 @@ protogen protogen::escolherClasse() {
             exit(1);
     }
 
-    protogen protogenC(nome_protogen, inicial, escudo, agilidade, c, var_classe);
+    protogen protogenC(nome_protogen, inicial, escudo, agilidade, c, var_classe, &arma_inicial);
 
     cout << std::endl;
 

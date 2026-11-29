@@ -1,7 +1,8 @@
 #pragma once
 #include "../util/util.h"
-#include "../armas/armas.h"
-#include "../inimigos/inimigos_clones/inimigos_cones.h"
+
+class inimigo;
+class arma;
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -77,5 +78,5 @@ class protogen {
     static protogen escolherClasse();
     void randomizarInimigo(inimigo& ini);
 
-    protogen(string nome, short vida_inicial, short escudo, short agilidade, Classe classe, short variavel_classe);
+    protogen(string nome, short vida_inicial, short escudo, short agilidade, Classe classe, short variavel_classe, arma *arma_equipada);
 };

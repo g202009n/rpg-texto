@@ -15,12 +15,12 @@ inimigo_overtime::inimigo_overtime(short dano_ini, short vida_ini, short defesa_
     : inimigo(dano_ini, vida_ini, defesa_ini, nome_ini, descricao_ini, raridade_ini, exp_drop_ini), 
     chance_dano_overtime_ini(chance_dano_overtime_ini), dano_overtime_ini(dano_overtime_ini) {}
 
-// inimigo rx_580(4, 9, 3, "rx 580", "uma rx 580 minerada ate o talo", 13, 25);
-// inimigo mendigo(5, 12, 2, "mendigo", "espero q ele n tenha usado nada", 9, 30);
-// inimigo normie(7, 15, 2, "normie", "uma pessoa normal", 6, 35);
-// inimigo_overtime furry(9, 19, 3, "furry", "OWO", 6, 45, 30, 3);
-// inimigo_overtime cortador_de_garama(12, 21, 5, "cortador de grama", "ele ameaçou cortar a sua grama", 4, 60, 40, 5);
-// inimigo_overtime rato(14, 24, 5, "rato", "um rato, ele esta muito arrumado para ser de rua", 2, 69, 45, 6);
+inimigo rx_580(4, 9, 3, "rx 580", "uma rx 580 minerada ate o talo", 13, 25);
+inimigo mendigo(5, 12, 2, "mendigo", "espero q ele n tenha usado nada", 9, 30);
+inimigo normie(7, 15, 2, "normie", "uma pessoa normal", 6, 35);
+inimigo_overtime furry(9, 19, 3, "furry", "OWO", 6, 45, 30, 3);
+inimigo_overtime cortador_de_garama(12, 21, 5, "cortador de grama", "ele ameaçou cortar a sua grama", 4, 60, 40, 5);
+inimigo_overtime rato(14, 24, 5, "rato", "um rato, ele esta muito arrumado para ser de rua", 2, 69, 45, 6);
 
 inimigo_boss::inimigo_boss(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini, 
@@ -43,9 +43,9 @@ inimigo_boss::inimigo_boss(short dano_ini, short vida_ini, short defesa_ini, str
         }
 }
 
-// inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
-// inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
-// inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
+inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
+inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
+inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
 
 
 // funções
@@ -223,14 +223,14 @@ void inimigo::atualizarDadosInimigos(inimigo& ini) {
 
 
 // clone
-inimigo* inimigo::clone() const {
+inimigo* inimigo::cloneInimigo() const {
     return new inimigo(*this);
 }
 
-inimigo_overtime* inimigo_overtime::clone_overtime() const {
+inimigo_overtime* inimigo_overtime::cloneInimigoOvertime() const {
     return new inimigo_overtime(*this);
 }
 
-inimigo_boss* inimigo_boss::clone_boss() const {
+inimigo_boss* inimigo_boss::cloneInimigoBoss() const {
     return new inimigo_boss(*this);
 }
