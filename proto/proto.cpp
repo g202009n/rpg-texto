@@ -2,8 +2,7 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
-#include <algorithm>
-#include <string>
+#include <iterator>
 
 //getters
 string protogen::protogenGetterNome() const {
@@ -45,7 +44,7 @@ short protogen::protogenGetterTamanhoMochila() const {
 void protogen::protogenPrint() const {
     cout << nome_proto;
     cout << "   vida: " << vida_proto;
-    cout << "   escudo: " << escudo_proto;
+    cout << "   escudo: " << escudo_proto;  
     cout << "   agilidade: " << agilidade;
     cout << "   nivel: " << nivel_proto;
     cout << "   classe: " << classe;
@@ -73,7 +72,9 @@ void protogen::protogenPrint() const {
 // }
 
 void protogen::protogenBullshitBagPrint() const {
-    // fazer o print da bullshit bag
+    for (short i; i < 3; i++) {
+        cout << i++ << "- " << bullshit_bag[i].armaGetterNome() << std::endl;
+    }
 }
 
 // setters
@@ -155,7 +156,7 @@ void protogen::protogenBater(const arma *arma_equipada, inimigo *ini) {
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
-    short variavel_classe, arma *arma_equipada) {
+    short variavel_classe, arma *arma_equipada) : bullshit_bag(3) {
     this->nome_proto = nome_proto;
     this-> vida_inicial_proto = vida_inicial_proto;
     vida_proto = vida_inicial_proto;

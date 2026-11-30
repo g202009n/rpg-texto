@@ -1,1 +1,6 @@
 .zed/
+*.exe
+*.obj
+*.o
+*.ilk
+*.pdb

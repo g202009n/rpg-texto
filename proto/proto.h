@@ -24,8 +24,9 @@ class protogen {
     arma *arma_equipada = nullptr;
     string *armadura_equipada;
     short tamanho_mochila = 5;
-    // std::vector</*colocar items*/> mochila();
-    std::vector<bullshit> bullshit_bag; // reserver 3 de espaço
+    // std::vector</*colocar items*/> mochila(); // .resize()
+    std::vector<bullshit> bullshit_bag;
+    // reserver 3 de espaço
     short exp = 0;
 
     short inimigos_abatidos = 0;
@@ -44,7 +45,8 @@ class protogen {
     short protogenGetterTamanhoMochila() const;
     string protogenGetterArma() const;
     string protogenGetterArmadura() const;
-    inimigo getterInimigoAtual() const;
+    inimigo protogenGetterInimigoAtual() const;
+    short protogenGetterInimigosDerrotados() const;
 
     void protogenPrint() const;
     void protogenMochilaPrint() const;
@@ -59,7 +61,7 @@ class protogen {
     void protogenSetterVariavelClasse(short valor);
     void protogenSetterArma(/*colocar arma aqui*/);
     void protogenSetterArmadura(/*colocar armadura aqui*/);
-    void setterInimigoAtual(/*colocar inimigo aqui*/);
+    void setterInimigoAtual(inimigo *ini);
 
     void protogenMochilaSetter(short posicao, string item);
 
