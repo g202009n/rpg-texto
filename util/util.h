@@ -5,8 +5,12 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
+#include <limits>
+#include <print>
+// para caso eu precise
+#include <memory>
 
-using std::cout;
+using std::println;
 using std::cin;
 using std::string;
 

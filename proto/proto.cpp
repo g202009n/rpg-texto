@@ -2,7 +2,6 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
-#include <iterator>
 
 //getters
 string protogen::protogenGetterNome() const {
@@ -22,7 +21,7 @@ short protogen::protogenGetterEscudo() const {
 }
 
 short protogen::protogenGetterAgilidade() const {
-    return agilidade;
+    return agilidade_proto;
 }
 
 short protogen::protogenGetterNivel() const {
@@ -41,29 +40,32 @@ short protogen::protogenGetterTamanhoMochila() const {
     return tamanho_mochila;
 }
 
+bool protogen::protogenGetterOvertimeBoll() const {
+    return dano_overtime_proto;
+}
+
+short protogen::protogenGetterProtoDanoOvertime() const {
+    return dano_overtime_proto;
+}
+
 void protogen::protogenPrint() const {
-    cout << nome_proto;
-    cout << "   vida: " << vida_proto;
-    cout << "   escudo: " << escudo_proto;  
-    cout << "   agilidade: " << agilidade;
-    cout << "   nivel: " << nivel_proto;
-    cout << "   classe: " << classe;
+    println("{}    vida: {}    escudo: {}  agilidade: {}   nivel: {}", nome_proto, vida_proto, escudo_proto, agilidade_proto, nivel_proto);
     switch(classe){
         case silly:
-            cout << "   estupides: " << variavel_classe;
+            println("   estupides: {}", variavel_classe);
             break;
         case random_bullshit:
-            cout << "   criatividade: " << variavel_classe;
+            println("   criatividade: {}", variavel_classe);
             break;
         case sniper:
-            cout << "   precisão: " << variavel_classe;
+            println("   precisão: {}", variavel_classe);
             break;
         case indeciso:
-            cout << "   poluição: " << variavel_classe;
+            println("   poluição: {}", variavel_classe);
             break;
         default:
-            cout << "erro na seleção de força da classe";
-            break;
+            std::clog << "[ERRO] seleção de força da classe";
+            exit(0);
     }
 }
 
@@ -73,7 +75,7 @@ void protogen::protogenPrint() const {
 
 void protogen::protogenBullshitBagPrint() const {
     for (short i; i < 3; i++) {
-        cout << i++ << "- " << bullshit_bag[i].armaGetterNome() << std::endl;
+        println("{}- {} (preço: | dano: {} | chance de dano overtime: {}% | dano overtime: {} | chance de stun: {}%)\n", i++, bullshit_bag[i].armaGetterNome(), bullshit_bag[i].armaGetterPrecoBullshit(), bullshit_bag[i].armaGetterDano(), bullshit_bag[i].armaGetterChanceOvertime(), bullshit_bag[i].armaGetterDanoOvertime(), bullshit_bag[i].armaGetterChanceStun());
     }
 }
 
@@ -95,7 +97,7 @@ void protogen::protogenSetterEscudo(short valor) {
 }
 
 void protogen::protogenSetterAgilidade(short valor) {
-    agilidade = valor;
+    agilidade_proto = valor;
 }
 
 void protogen::protogenSetterNivel(short valor) {
@@ -112,6 +114,14 @@ void protogen::protogenSetterArma(/*arma aqui*/) {
 
 void protogenSetterArmadura(/*armadura aqui*/) {
 
+}
+
+void protogen::protogenSetterDanoOvertimeBool(bool valor) {
+    dano_overtime_proto = valor;
+}
+
+void protogen::protogenSetterDanoOvertime(short valor) {
+    dano_overtime_proto = valor;
 }
 
 // talvez precise arruma mais tarde
@@ -138,33 +148,59 @@ void protogen::randomizarInimigo(inimigo& ini) {
         case 0:
             break; 
         default:
-            cout << "falha no sorteio do inimigo";
-            exit(1);
+            std::clog << "[ERRO] falha no sorteio do inimigo";
+            exit(0);
             break;
     }
 }
 
-void protogen::protogenBater(const arma *arma_equipada, inimigo *ini) {
+void protogen::protogenBater(arma& arm, inimigo *ini) {
     switch(classe) {
         case silly:
             ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor(arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2))));
             break;
         case random_bullshit:
-            // continuar o codigo de bater
+            short escolha;
+            
+            println("qual desses você escolhe?\nR: ");
+            do {
+                protogenBullshitBagPrint();
+                println("4- passar a vez\n\n");
+                
+                if (!(cin >> escolha)) { // roda o cin e se ele for false (der erro) ele roda o codigo
+                    std::clog << "[ERRO] digite apenas numero entre 1 e 4\n\n";
+                    cin.clear(); // limpa os erros de cin
+                    cin.ignore(std::numeric_limits<std::streamsize>::max(), 'n');
+                    // cin.ignore: descarta todos os buffers do cin
+                    // numeric_limits: fala o maior valor representativo (no caso consultando o streamsize)
+                    // streamsize: é basicamente a tipagem das operações stream
+                    // max: o valor maximo de numeric_limits
+                }
+
+                if (escolha < 1 || escolha > 4) {
+                    println("digite apenas numeros\n\n");
+                }
+
+                if (escolha <= 1 || escolha >= 3 && arm.armaGetterPrecoBullshit() > protogenGetterVariavelClasse()) {
+                    println("você não tem criatividade o suficinte");
+                }
+            } while(escolha < 1 || escolha > 4);
     }
 }
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
-    short variavel_classe, arma *arma_equipada) : bullshit_bag(3) {
+    short variavel_classe, arma *arma_equipada) {
     this->nome_proto = nome_proto;
     this-> vida_inicial_proto = vida_inicial_proto;
     vida_proto = vida_inicial_proto;
     this->escudo_proto = escudo_proto;
-    this->agilidade = agilidade;
+    this->agilidade_proto = agilidade_proto;
     this->classe = classe;
     this->variavel_classe = variavel_classe;
     this->arma_equipada = arma_equipada;
+
+    bullshit_bag.reserve(3);
 }
 
 protogen protogen::escolherClasse() {
@@ -180,19 +216,25 @@ protogen protogen::escolherClasse() {
     short var_classe;
     arma arma_inicial;
 
-    cout << "qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\nR: ";
+    println("qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\nR: ");
     do {
+        if (!(cin >> escolha_classe)) {
+            println("digite apenas numeros\n\n");
+            cin.clear();
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), 'n');
+        }
         cin >> escolha_classe;
         if (escolha_classe < 1 || escolha_classe > 4) {
-            cout << "numeros apenas entre 1 e 4";
+            println("numeros apenas entre 1 e 4");
         }
-        cout << "\nR: ";
+        
+        println("\nR:");
     } while(escolha_classe < 1 || escolha_classe > 4);
 
-    cout << "qual o nome do seu protogen?\n";
+    println("qual o nome do seu protogen?\n");
     do {
         cin >> nome_protogen;
-        cout << "o nome do seu protogen é " << escolha_nome << " isso esta certo? (s/n)";
+        println("o nome do seu protogen é {}, isso esta correto? (s/n)", escolha_nome);
         cin >> escolha_nome;
         if (escolha_nome=='n') {
             certeza_nome = false;
@@ -207,7 +249,7 @@ protogen protogen::escolherClasse() {
             c = silly;
             var_classe = 5;
             arma_inicial = soco;
-            cout << "a classe do seu protogem é silly" << std::endl;
+            println("a classe do seu protogem é silly\n");
             break;
         case 2:
             inicial = 85;
@@ -216,7 +258,7 @@ protogen protogen::escolherClasse() {
             c = random_bullshit;
             var_classe = 15;
             arma_inicial = tampa_de_garrafa;
-            cout << "a classe do seu protogem é random bullshit" << std::endl;
+            println("a classe do seu protogem é random bullshit\n");
             break;
         case 3:
             inicial = 80;
@@ -225,7 +267,7 @@ protogen protogen::escolherClasse() {
             c = sniper;
             var_classe = 10;
             arma_inicial = elastico;
-            cout << "a classe do seu protogem é sniper" << std::endl;
+            println("a classe do seu protogem é sniper\n");
             break;
         case 4:
             inicial = 95;
@@ -234,16 +276,16 @@ protogen protogen::escolherClasse() {
             c = indeciso;
             var_classe = 25;
             arma_inicial = sacola_plastica;
-            cout << "a classe do seu personagem é indeciso" << std::endl;
+            println("a classe do seu personagem é indeciso\n");
             break;
         default:
-            cout << std::endl << "ocorreu um erro na seleção de classe";
-            exit(1);
+            std::clog << "[ERRO] erro na seleção de classes";
+            exit(0);
     }
 
     protogen protogenC(nome_protogen, inicial, escudo, agilidade, c, var_classe, &arma_inicial);
 
-    cout << std::endl;
+    println("\n");
 
     return protogenC;
 }

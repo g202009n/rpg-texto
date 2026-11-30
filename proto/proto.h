@@ -1,10 +1,9 @@
 #pragma once
 #include "../util/util.h"
-#include <vector>
 
+class bullshit;
 class inimigo;
 class arma;
-class bullshit;
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -16,17 +15,18 @@ class protogen {
     short vida_inicial_proto;
     short vida_proto;
     short escudo_proto;
-    short agilidade;
-    short nivel_proto;
+    short agilidade_proto;
+    short nivel_proto = 1;
     Classe classe;
     short variavel_classe;
 
     arma *arma_equipada = nullptr;
-    string *armadura_equipada;
+    string *armadura_equipada = nullptr;
     short tamanho_mochila = 5;
     // std::vector</*colocar items*/> mochila(); // .resize()
     std::vector<bullshit> bullshit_bag;
-    // reserver 3 de espaço
+    bool overtim_bool_proto = false;
+    short dano_overtime_proto;
     short exp = 0;
 
     short inimigos_abatidos = 0;
@@ -45,9 +45,11 @@ class protogen {
     short protogenGetterTamanhoMochila() const;
     string protogenGetterArma() const;
     string protogenGetterArmadura() const;
+    bool protogenGetterOvertimeBoll() const;
+    short protogenGetterProtoDanoOvertime() const;
     inimigo protogenGetterInimigoAtual() const;
     short protogenGetterInimigosDerrotados() const;
-
+    
     void protogenPrint() const;
     void protogenMochilaPrint() const;
     void protogenBullshitBagPrint() const;
@@ -61,12 +63,14 @@ class protogen {
     void protogenSetterVariavelClasse(short valor);
     void protogenSetterArma(/*colocar arma aqui*/);
     void protogenSetterArmadura(/*colocar armadura aqui*/);
+    void protogenSetterDanoOvertimeBool(bool valor);
+    void protogenSetterDanoOvertime(short valor);
     void setterInimigoAtual(inimigo *ini);
 
     void protogenMochilaSetter(short posicao, string item);
 
     // ações
-    void protogenBater(const arma *arma_equipada, inimigo *ini);
+    void protogenBater(arma& arm, inimigo *ini);
     short protogenDefender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
     void protogenInspecionarPersonagem();
     void protogenInspecionarInimigo(inimigo& ini);
@@ -83,5 +87,5 @@ class protogen {
     static protogen escolherClasse();
     void randomizarInimigo(inimigo& ini);
 
-    protogen(string nome, short vida_inicial, short escudo, short agilidade, Classe classe, short variavel_classe, arma *arma_equipada);
+    protogen(string nome, short vida_inicial, short escudo, short agilidade_proto, Classe classe, short variavel_classe, arma *arma_equipada);
 };

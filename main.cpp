@@ -8,6 +8,8 @@ int main() {
 
     p.escolherClasse();
     p.protogenPrint();
+
+    
     
     return 0;
 }
