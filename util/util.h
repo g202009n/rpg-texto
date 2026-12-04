@@ -11,6 +11,7 @@
 #include <memory>
 
 using std::println;
+using std::print;
 using std::cin;
 using std::string;
 

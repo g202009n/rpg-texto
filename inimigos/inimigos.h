@@ -2,8 +2,6 @@
 #pragma once
 #include "../util/util.h"
 
-class protogen;
-
 class inimigo {
     protected:
     // variaveis
@@ -15,6 +13,8 @@ class inimigo {
     string descricao_ini;
     short raridade_ini;
     short exp_drop_ini;
+
+    bool stunado_ini = false;
     
     public:
     // getters
@@ -26,6 +26,7 @@ class inimigo {
     string inimigoGetterDescricao() const;
     short inimigoGetterRaridade() const;
     short inimigoGetterExpDrop() const;
+    bool inimigoGetterStunado() const;
 
     virtual short inimigoOvertimeGetterChanceOvertime() const;
     virtual short inimigoOvertimeGetterDanoOvertime() const;
@@ -38,15 +39,15 @@ class inimigo {
     virtual short inimigoBossGetterChanceDesviar() const;
     virtual short inimigoBossGetterChanceDefender() const;
     virtual short inimigoBossGetterEscudo() const;
-
-
+    
     // setters
     void inimigoSetterDano(short valor);
     void inimigoSetterVida(short valor);
     void inimigoSetterDefesa(short valor);
     void inimigoSetterNivel(short valor);
     void inimigoSetterExpDrop(short valor);
-
+    
+    void inimigoSetterStunado(bool valor);
     void atualizarDadosInimigos(inimigo& ini);
     
     virtual void inimigoOvertimeSetterChanceOvertime(short valor);
@@ -63,8 +64,8 @@ class inimigo {
 
 
     // ações
-    void inimigoAtacar(protogen& p);
-    void inimigoMorrer(protogen& p);
+    void inimigoAtacar();
+    void inimigoMorrer();
 
     // clone
     virtual inimigo* cloneInimigo() const;

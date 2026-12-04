@@ -83,6 +83,10 @@ short inimigo::inimigoGetterExpDrop() const {
     return exp_drop_ini;
 }
 
+bool inimigo::inimigoGetterStunado() const {
+    return stunado_ini;
+}
+
 short inimigo_overtime::inimigoOvertimeGetterChanceOvertime() const {
     return chance_dano_overtime_ini;
 }
@@ -143,6 +147,10 @@ void inimigo::inimigoSetterNivel(short valor) {
 
 void inimigo::inimigoSetterExpDrop(short valor) {
     exp_drop_ini = valor;
+}
+
+void inimigo::inimigoSetterStunado(bool valor) {
+    stunado_ini = valor;
 }
 
 void inimigo_overtime::inimigoOvertimeSetterChanceOvertime(short valor) {

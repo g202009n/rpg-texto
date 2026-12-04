@@ -1,9 +1,8 @@
 #pragma once
 #include "../util/util.h"
+#include "../armas/armas.h"
 
-class bullshit;
 class inimigo;
-class arma;
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -25,9 +24,10 @@ class protogen {
     short tamanho_mochila = 5;
     // std::vector</*colocar items*/> mochila(); // .resize()
     std::vector<bullshit> bullshit_bag;
-    bool overtim_bool_proto = false;
+    bool overtime_bool_proto = false;
     short dano_overtime_proto;
     short exp = 0;
+    bool stunado_proto = false;
 
     short inimigos_abatidos = 0;
     inimigo *inimigo_atual = nullptr;
@@ -49,6 +49,7 @@ class protogen {
     short protogenGetterProtoDanoOvertime() const;
     inimigo protogenGetterInimigoAtual() const;
     short protogenGetterInimigosDerrotados() const;
+    bool protogenGetterStunado() const;
     
     void protogenPrint() const;
     void protogenMochilaPrint() const;
@@ -65,12 +66,13 @@ class protogen {
     void protogenSetterArmadura(/*colocar armadura aqui*/);
     void protogenSetterDanoOvertimeBool(bool valor);
     void protogenSetterDanoOvertime(short valor);
+    void protogenSetterStunado(short valor);
     void setterInimigoAtual(inimigo *ini);
 
     void protogenMochilaSetter(short posicao, string item);
 
     // ações
-    void protogenBater(arma& arm, inimigo *ini);
+    void protogenBater(arma *arm, inimigo *ini);
     short protogenDefender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
     void protogenInspecionarPersonagem();
     void protogenInspecionarInimigo(inimigo& ini);

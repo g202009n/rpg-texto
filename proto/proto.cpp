@@ -2,6 +2,7 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <iostream>
 
 //getters
 string protogen::protogenGetterNome() const {
@@ -48,6 +49,10 @@ short protogen::protogenGetterProtoDanoOvertime() const {
     return dano_overtime_proto;
 }
 
+bool protogen::protogenGetterStunado() const {
+    return stunado_proto;
+}
+
 void protogen::protogenPrint() const {
     println("{}    vida: {}    escudo: {}  agilidade: {}   nivel: {}", nome_proto, vida_proto, escudo_proto, agilidade_proto, nivel_proto);
     switch(classe){
@@ -64,7 +69,7 @@ void protogen::protogenPrint() const {
             println("   poluição: {}", variavel_classe);
             break;
         default:
-            std::clog << "[ERRO] seleção de força da classe";
+            std::cerr << "[ERRO] seleção de força da classe";
             exit(0);
     }
 }
@@ -75,9 +80,10 @@ void protogen::protogenPrint() const {
 
 void protogen::protogenBullshitBagPrint() const {
     for (short i; i < 3; i++) {
-        println("{}- {} (preço: | dano: {} | chance de dano overtime: {}% | dano overtime: {} | chance de stun: {}%)\n", i++, bullshit_bag[i].armaGetterNome(), bullshit_bag[i].armaGetterPrecoBullshit(), bullshit_bag[i].armaGetterDano(), bullshit_bag[i].armaGetterChanceOvertime(), bullshit_bag[i].armaGetterDanoOvertime(), bullshit_bag[i].armaGetterChanceStun());
+        println("{}- {} (preço: | dano: {} | chance de dano overtime: {}% | dano overtime: {} | chance de stun: {}%)clo\n", i++, bullshit_bag[i].armaGetterNome(), bullshit_bag[i].armaGetterPrecoBullshit(), bullshit_bag[i].armaGetterDano(), bullshit_bag[i].armaGetterChanceOvertime(), bullshit_bag[i].armaGetterDanoOvertime(), bullshit_bag[i].armaGetterChanceStun());
     }
 }
+
 
 // setters
 void protogen::protogenSetterVidaInicial(short valor) {
@@ -124,6 +130,10 @@ void protogen::protogenSetterDanoOvertime(short valor) {
     dano_overtime_proto = valor;
 }
 
+void protogen::protogenSetterStunado(short valor) {
+    stunado_proto = valor;
+}
+
 // talvez precise arruma mais tarde
 void protogen::protogenMochilaSetter(short posicao, string item) {
     // fazer o print da mochila
@@ -148,24 +158,32 @@ void protogen::randomizarInimigo(inimigo& ini) {
         case 0:
             break; 
         default:
-            std::clog << "[ERRO] falha no sorteio do inimigo";
+            std::cerr << "\n[ERRO] falha no sorteio do inimigo";
             exit(0);
             break;
     }
 }
 
-void protogen::protogenBater(arma& arm, inimigo *ini) {
+// possivel problema
+void protogen::protogenBater(arma *arm, inimigo *ini) {
+    short dano;
+    
     switch(classe) {
         case silly:
-            ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor(arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2))));
+            dano = std::floor((nivel_proto * 1.2) * (arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2))));
+            ini->inimigoSetterVida(ini->inimigoGetterVida() - dano);
+
+            println("você deu {} de dano\n", dano);
+            
             break;
-        case random_bullshit:
+            
+        case random_bullshit: {
             short escolha;
             
             println("qual desses você escolhe?\nR: ");
             do {
                 protogenBullshitBagPrint();
-                println("4- passar a vez\n\n");
+                println("4- passar a vez\n");
                 
                 if (!(cin >> escolha)) { // roda o cin e se ele for false (der erro) ele roda o codigo
                     std::clog << "[ERRO] digite apenas numero entre 1 e 4\n\n";
@@ -178,13 +196,83 @@ void protogen::protogenBater(arma& arm, inimigo *ini) {
                 }
 
                 if (escolha < 1 || escolha > 4) {
-                    println("digite apenas numeros\n\n");
+                    println("digite apenas numeros\n");
                 }
 
-                if (escolha <= 1 || escolha >= 3 && arm.armaGetterPrecoBullshit() > protogenGetterVariavelClasse()) {
+                if (escolha <= 1 || escolha >= 3 && arm->armaGetterPrecoBullshit() > variavel_classe) {
                     println("você não tem criatividade o suficinte");
                 }
             } while(escolha < 1 || escolha > 4);
+
+            ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor((nivel_proto * 1.2) * (bullshit_bag[escolha].armaGetterDano() + (dano_overtime_proto? bullshit_bag[escolha].armaGetterDanoOvertime() : 0))));
+
+            // println("você deu {} de dano {}, você {} inflingiu dano overtime no inimigo {}", dano,)
+            print("você deu {} de dano", dano);
+            if (overtime_bool_proto) {
+                print(" você tambem teu {} de dano over time", dano_overtime_proto);
+            }
+            
+            if (overtime_bool_proto) {
+                overtime_bool_proto = false;
+            }
+            
+            if (dado(100) <= bullshit_bag[escolha].armaGetterChanceOvertime()) {
+                overtime_bool_proto = true;
+                print(" alem disso foi aplicado {} de dano over time no inimigo", bullshit_bag[escolha].armaGetterDanoOvertime());
+            }
+
+            if (dado(100) <= bullshit_bag[escolha].armaGetterChanceStun()) {
+                ini->inimigoSetterStunado(true);
+                print("e foi aplicado um stun no inimigo");
+            }
+
+            println("\n");
+
+            break;
+        }
+        case sniper: {
+            // 1-5 erro (precisão inicial)
+            // 6-45 perna/braço 0.8
+            // 46 70 peito 1.1
+            // 71+ cabeça 1.7
+            short precisao_inicial = dado(100);
+            short precisao_acertada = std::ceil(precisao_inicial * (arm->armaGetterPrecisao() * 0.8)) * std::min(1.0, (arm->armaGetterPeso() - (variavel_classe * 0.8)));
+            dano = arm->armaGetterDano();
+
+            if (precisao_inicial > 5) {
+                if (precisao_acertada > 70) {
+                    dano *= 1.7;
+                    print("você acertou na cabeça do inimigo e deu ");
+                } else if (precisao_acertada > 45) {
+                    dano *= 1.1;
+                    print("você acertou no peito do inimigo e deu ");
+                } else if (precisao_acertada > 5) {
+                    dano *= 0.8;
+                    if (dado(2) == 2) {
+                        print("você acertou no braço do inimigo e deu ");
+                    } else {
+                        print("você acertou na perna do inimigo e deu ");
+                    }
+                }
+            }
+
+            dano += variavel_classe * 0.05;
+
+            if (precisao_inicial < 6 || precisao_acertada < 6) {
+                println("você errou o tiro\n");
+            } else {
+                ini->inimigoSetterVida(ini->inimigoGetterVida() - dano);
+                println("{} de dano\n", dano);
+            }
+      
+            break;
+        }
+
+        case indeciso: {
+            short escolha;
+            print("você quer virar:\n1- raposa | custo: 0 (apenas um ataque normal)\n2- rato | custo: 5 (você da menos dano mas ganha mais poluição)\n3- aranha | preço: 15(você ganha vida, porem da menos dano\n4- lobo | preço: 20 (você ganha menos poluição mas da mais dano)\nR: ");
+        }
+            
     }
 }
 
@@ -279,7 +367,7 @@ protogen protogen::escolherClasse() {
             println("a classe do seu personagem é indeciso\n");
             break;
         default:
-            std::clog << "[ERRO] erro na seleção de classes";
+            std::cerr << "[ERRO] erro na seleção de classes";
             exit(0);
     }
 
