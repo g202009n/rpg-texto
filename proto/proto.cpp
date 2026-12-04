@@ -2,7 +2,22 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
-#include <iostream>
+
+static void validarInput(short num, short escolha) {
+    if (cin.fail()) {
+        std::clog << "[LOG] digite apenas numero entre 1 e " << num << "\n\n";
+        cin.clear(); // limpa os erros de cin
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), 'n');
+        // cin.ignore: descarta todos os buffers do cin
+        // numeric_limits: fala o maior valor representativo (no caso consultando o streamsize)
+        // streamsize: é basicamente a tipagem das operações stream
+        // max: o valor maximo de numeric_limits
+    }
+
+    if (escolha < 1 || escolha > num) {
+        println("digite apenas numeros entre 1 e {}\n", num);
+    }
+}
 
 //getters
 string protogen::protogenGetterNome() const {
@@ -164,8 +179,7 @@ void protogen::randomizarInimigo(inimigo& ini) {
     }
 }
 
-// possivel problema
-void protogen::protogenBater(arma *arm, inimigo *ini) {
+void protogen::protogenBater(const arma *arm, inimigo *ini) {
     short dano;
     
     switch(classe) {
@@ -180,24 +194,16 @@ void protogen::protogenBater(arma *arm, inimigo *ini) {
         case random_bullshit: {
             short escolha;
             
-            println("qual desses você escolhe?\nR: ");
+            println("qual desses você escolhe?\n");
+            
             do {
+                println("R: ");
                 protogenBullshitBagPrint();
                 println("4- passar a vez\n");
-                
-                if (!(cin >> escolha)) { // roda o cin e se ele for false (der erro) ele roda o codigo
-                    std::clog << "[ERRO] digite apenas numero entre 1 e 4\n\n";
-                    cin.clear(); // limpa os erros de cin
-                    cin.ignore(std::numeric_limits<std::streamsize>::max(), 'n');
-                    // cin.ignore: descarta todos os buffers do cin
-                    // numeric_limits: fala o maior valor representativo (no caso consultando o streamsize)
-                    // streamsize: é basicamente a tipagem das operações stream
-                    // max: o valor maximo de numeric_limits
-                }
 
-                if (escolha < 1 || escolha > 4) {
-                    println("digite apenas numeros\n");
-                }
+                cin >> escolha;
+                
+                validarInput(4, escolha);
 
                 if (escolha <= 1 || escolha >= 3 && arm->armaGetterPrecoBullshit() > variavel_classe) {
                     println("você não tem criatividade o suficinte");
@@ -230,13 +236,17 @@ void protogen::protogenBater(arma *arm, inimigo *ini) {
 
             break;
         }
+        
         case sniper: {
             // 1-5 erro (precisão inicial)
             // 6-45 perna/braço 0.8
             // 46 70 peito 1.1
             // 71+ cabeça 1.7
             short precisao_inicial = dado(100);
-            short precisao_acertada = std::ceil(precisao_inicial * (arm->armaGetterPrecisao() * 0.8)) * std::min(1.0, (arm->armaGetterPeso() - (variavel_classe * 0.8)));
+            
+            short precisao_acertada = std::ceil(precisao_inicial * 
+                (arm->armaGetterPrecisao() * 0.8)) * std::min(1.0, (arm->armaGetterPeso() - (variavel_classe * 0.8)));
+            
             dano = arm->armaGetterDano();
 
             if (precisao_inicial > 5) {
@@ -270,11 +280,88 @@ void protogen::protogenBater(arma *arm, inimigo *ini) {
 
         case indeciso: {
             short escolha;
-            print("você quer virar:\n1- raposa | custo: 0 (apenas um ataque normal)\n2- rato | custo: 5 (você da menos dano mas ganha mais poluição)\n3- aranha | preço: 15(você ganha vida, porem da menos dano\n4- lobo | preço: 20 (você ganha menos poluição mas da mais dano)\nR: ");
-        }
+
+            struct transformacoes {
+                struct raposa{
+                  short custo = 0;
+                  float dano = 1;
+                  float quantidade_poluicao = 1;
+                } raposa_data;
+              
+                struct rato {
+                  short custo = 0;
+                  float dano = 0.75;
+                  float quantidade_poluicao = 1.4;
+                } rato_data;
+
+                struct aranha {
+                    short custo = 15;
+                    float dano = 0.85;
+                    float quantidade_poluicao = 1;
+                    short cura = 10;
+                } aranha_data;
+
+                struct lobo {
+                  short custo = 20;
+                  float dano = 1.6;
+                  float quantidade_poluicao = 0.9;
+                } lobo_data;
+            } transfor;
             
+            print("você quer virar:\n"
+                "1- raposa | custo: 0 (apenas um ataque normal)\n"
+                "2- rato | custo: 5 (você da menos dano mas ganha mais poluição)\n"
+                "3- aranha | preço: 15(você ganha vida, porem da menos dano\n"
+                "4- lobo | preço: 20 (você ganha menos poluição mas da mais dano)\n"
+                "R: ");
+            
+            do {
+                cin >> escolha;
+                
+                validarInput(4, escolha);
+
+                
+            } while(escolha < 1 || escolha > 4);
+
+            auto indecisoAtacar = [transfor, arm, ini, this] <typename T> (const T& forma) {
+                variavel_classe -= forma.custo;
+                ini->inimigoSetterVida(
+                    ini->inimigoGetterVida() - 
+                    std::floor(arm->armaGetterDano() * forma.dano)
+                );
+                variavel_classe += arm->armaGetterIntoxicacao() * forma.quantidade_poluicao;
+
+                if constexpr (requires {forma.cura;}) {
+                    vida_proto += forma.cura * (nivel_proto * 1.2) + ((arm->armaGetterDano() * 0.85) * 3);
+                }
+            };
+            
+            switch (escolha) {
+                case 1:
+                    indecisoAtacar(transfor.raposa_data);
+                    break;
+                case 2:
+                    indecisoAtacar(transfor.rato_data);
+                    break;
+                case 3:
+                    indecisoAtacar(transfor.aranha_data);
+                    break;
+                case 4:
+                    indecisoAtacar(transfor.lobo_data);
+                    break;
+                default:
+                    std::cerr << "[ERRO] erro na transformação do indeciso na hora do ataque";
+            }
+
+            break;
+        }
+
+        default:
+            std::cerr << "[ERRO] erro na hora de escolhe o tipo de classe que vai ataca";
+            exit(0);
     }
 }
+
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
@@ -304,17 +391,15 @@ protogen protogen::escolherClasse() {
     short var_classe;
     arma arma_inicial;
 
-    println("qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\nR: ");
+    println("qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\n");
     do {
-        if (!(cin >> escolha_classe)) {
-            println("digite apenas numeros\n\n");
-            cin.clear();
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), 'n');
-        }
+        println("R: ");
+        
         cin >> escolha_classe;
-        if (escolha_classe < 1 || escolha_classe > 4) {
-            println("numeros apenas entre 1 e 4");
-        }
+
+        println("\n");
+        
+        validarInput(4, escolha_classe);
         
         println("\nR:");
     } while(escolha_classe < 1 || escolha_classe > 4);

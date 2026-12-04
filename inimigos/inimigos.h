@@ -106,9 +106,8 @@ class inimigo_boss : public inimigo_overtime {
         short dano_ataque_secundario_ini;
         short ataque_secundario_chance_overtime_ini;
         short ataque_secundario_dano_overtime_ini;
-    };
+    } ataque_sec_ini;
 
-    ataque_secundario_ini ataque_sec_ini;
     short chance_de_stun_ini;
     short chance_de_desviar_ini;
     short chance_de_defender_ini;

@@ -72,7 +72,7 @@ class protogen {
     void protogenMochilaSetter(short posicao, string item);
 
     // ações
-    void protogenBater(arma *arm, inimigo *ini);
+    void protogenBater(const arma *arm, inimigo *ini);
     short protogenDefender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
     void protogenInspecionarPersonagem();
     void protogenInspecionarInimigo(inimigo& ini);
@@ -84,6 +84,7 @@ class protogen {
     void protogenInspecionarItem(/*colocar item*/);
     void protogenSubirDeNivel(inimigo& ini);
     void protogenFugir();
+    void protogenMorrer();
 
     // outros
     static protogen escolherClasse();
