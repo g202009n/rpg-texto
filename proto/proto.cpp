@@ -2,6 +2,8 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <cstdlib>
+#include <iostream>
 
 static void validarInput(short num, short escolha) {
     if (cin.fail()) {
@@ -156,28 +158,6 @@ void protogen::protogenMochilaSetter(short posicao, string item) {
 
 
 // ações
-void protogen::randomizarInimigo(inimigo& ini) {
-    short gerador_inimigo = dado(13);  
-
-    switch (gerador_inimigo) {
-        case 13:
-            break;  
-        case 9:
-            break;
-        case 6:
-            break;
-        case 4:
-            break;
-        case 1:
-            break;
-        case 0:
-            break; 
-        default:
-            std::cerr << "\n[ERRO] falha no sorteio do inimigo";
-            exit(0);
-            break;
-    }
-}
 
 void protogen::protogenBater(const arma *arm, inimigo *ini) {
     short dano;
@@ -362,6 +342,38 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
     }
 }
 
+void protogen::protogenDefender() {
+    defender_proto = true;
+}
+
+// continuar após fazer as armaduras
+void protogen::protogenInspecionarPersonagem() {
+    print("nome: {}\n"
+          "vida: {}/{}\n"
+          "escudo: {}\n"
+          "agilidade: {}\n"
+          "nivel: {}\n", nome_proto, vida_proto, vida_inicial_proto, escudo_proto, agilidade_proto, nivel_proto);
+    
+    switch(static_cast<short>(classe)) {
+        case 1:
+            println("classe: silly\nestupides: {}\n", variavel_classe);
+            break;
+        case 2:
+            println("classe: random bullshit\ncriatividade: {}\n", variavel_classe);
+            break;
+        case 3:
+            println("classe: sniper\nprecisão: {}\n", variavel_classe);
+            break;
+        case 4:
+            println("classe: indeciso\npoluição: {}\n", variavel_classe);
+            break;
+        default:
+            std::cerr << "[ERRO] erro na hora de dar print na classe no inspecionar personagem";
+            exit(0);
+    }
+
+    
+}
 
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
@@ -392,6 +404,7 @@ protogen protogen::escolherClasse() {
     arma arma_inicial;
 
     println("qual classe deseja escolher?\n1- silly\n2- random bullshit\n3- sniper\n4- indeciso\n");
+    
     do {
         println("R: ");
         
@@ -461,4 +474,27 @@ protogen protogen::escolherClasse() {
     println("\n");
 
     return protogenC;
+}
+
+void protogen::randomizarInimigo(inimigo& ini) {
+    short gerador_inimigo = dado(13);  
+
+    switch (gerador_inimigo) {
+        case 13:
+            break;  
+        case 9:
+            break;
+        case 6:
+            break;
+        case 4:
+            break;
+        case 1:
+            break;
+        case 0:
+            break; 
+        default:
+            std::cerr << "\n[ERRO] falha no sorteio do inimigo";
+            exit(0);
+            break;
+    }
 }

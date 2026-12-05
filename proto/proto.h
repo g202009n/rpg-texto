@@ -28,7 +28,8 @@ class protogen {
     short dano_overtime_proto;
     short exp = 0;
     bool stunado_proto = false;
-
+    bool defender_proto = false;
+    
     short inimigos_abatidos = 0;
     inimigo *inimigo_atual = nullptr;
 
@@ -73,7 +74,7 @@ class protogen {
 
     // ações
     void protogenBater(const arma *arm, inimigo *ini);
-    short protogenDefender(short escudo, short nivel, char classe, short variavel_classe /*colocar arma aqui*/);
+    void protogenDefender();
     void protogenInspecionarPersonagem();
     void protogenInspecionarInimigo(inimigo& ini);
     void protogenUsarItem();
