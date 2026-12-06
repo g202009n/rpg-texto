@@ -2,6 +2,7 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <cmath>
 #include <cstdlib>
 #include <iostream>
 
@@ -164,7 +165,7 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
     
     switch(classe) {
         case silly:
-            dano = std::floor((nivel_proto * 1.2) * (arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2))));
+            dano = std::floor((nivel_proto * 1.2) * (arma_equipada->armaGetterDano() * std::max(1.0, (variavel_classe * 0.3) * (arma_equipada->armaGetterPeso() * 0.2)) - ini->inimigoGetterDefesa()));
             ini->inimigoSetterVida(ini->inimigoGetterVida() - dano);
 
             println("você deu {} de dano\n", dano);
@@ -190,7 +191,7 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
                 }
             } while(escolha < 1 || escolha > 4);
 
-            ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor((nivel_proto * 1.2) * (bullshit_bag[escolha].armaGetterDano() + (dano_overtime_proto? bullshit_bag[escolha].armaGetterDanoOvertime() : 0))));
+            ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor((nivel_proto * 1.2) * (bullshit_bag[escolha].armaGetterDano() + (dano_overtime_proto? bullshit_bag[escolha].armaGetterDanoOvertime() : 0)) - ini->inimigoGetterDefesa()));
 
             // println("você deu {} de dano {}, você {} inflingiu dano overtime no inimigo {}", dano,)
             print("você deu {} de dano", dano);
@@ -222,41 +223,38 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
             // 6-45 perna/braço 0.8
             // 46 70 peito 1.1
             // 71+ cabeça 1.7
-            short precisao_inicial = dado(100);
-            
-            short precisao_acertada = std::ceil(precisao_inicial * 
-                (arm->armaGetterPrecisao() * 0.8)) * std::min(1.0, (arm->armaGetterPeso() - (variavel_classe * 0.8)));
-            
-            dano = arm->armaGetterDano();
+            short precisao_acertada = dado(100);
 
-            if (precisao_inicial > 5) {
-                if (precisao_acertada > 70) {
-                    dano *= 1.7;
-                    print("você acertou na cabeça do inimigo e deu ");
-                } else if (precisao_acertada > 45) {
-                    dano *= 1.1;
-                    print("você acertou no peito do inimigo e deu ");
-                } else if (precisao_acertada > 5) {
-                    dano *= 0.8;
-                    if (dado(2) == 2) {
-                        print("você acertou no braço do inimigo e deu ");
-                    } else {
-                        print("você acertou na perna do inimigo e deu ");
-                    }
-                }
-            }
-
-            dano += variavel_classe * 0.05;
-
-            if (precisao_inicial < 6 || precisao_acertada < 6) {
+            if (precisao_acertada < 6) {
                 println("você errou o tiro\n");
             } else {
+                precisao_acertada = std::ceil(precisao_acertada * (arm->armaGetterPrecisao() * 0.8)) * std::min(1.0, (arm->armaGetterPeso() - (variavel_classe * 0.8) - (ini->inimigoGetterDefesa()/2)));
+                
+                dano = arm->armaGetterDano();
+    
+                    if (precisao_acertada > 70) {
+                        dano *= 1.7;
+                        print("você acertou na cabeça do inimigo e deu ");
+                    } else if (precisao_acertada > 45) {
+                        dano *= 1.1;
+                        print("você acertou no peito do inimigo e deu ");
+                    } else if (precisao_acertada > 5) {
+                        dano *= 0.8;
+                        if (dado(2) == 2) {
+                            print("você acertou no braço do inimigo e deu ");
+                        } else {
+                            print("você acertou na perna do inimigo e deu ");
+                        }
+                    }
+                }
+    
+                dano += variavel_classe * 0.05;
+                
                 ini->inimigoSetterVida(ini->inimigoGetterVida() - dano);
                 println("{} de dano\n", dano);
             }
       
             break;
-        }
 
         case indeciso: {
             short escolha;
@@ -305,14 +303,11 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
 
             auto indecisoAtacar = [transfor, arm, ini, this] <typename T> (const T& forma) {
                 variavel_classe -= forma.custo;
-                ini->inimigoSetterVida(
-                    ini->inimigoGetterVida() - 
-                    std::floor(arm->armaGetterDano() * forma.dano)
-                );
-                variavel_classe += arm->armaGetterIntoxicacao() * forma.quantidade_poluicao;
+                ini->inimigoSetterVida(ini->inimigoGetterVida() - std::floor(arm->armaGetterDano() * forma.dano) - ini->inimigoGetterDefesa());
+                variavel_classe += std::floor(arm->armaGetterIntoxicacao() * forma.quantidade_poluicao);
 
                 if constexpr (requires {forma.cura;}) {
-                    vida_proto += forma.cura * (nivel_proto * 1.2) + ((arm->armaGetterDano() * 0.85) * 3);
+                    vida_proto += std::floor(forma.cura * (nivel_proto * 1.2) + ((arm->armaGetterDano() * 0.85) * 3));
                 }
             };
             
@@ -352,7 +347,7 @@ void protogen::protogenInspecionarPersonagem() {
           "vida: {}/{}\n"
           "escudo: {}\n"
           "agilidade: {}\n"
-          "nivel: {}\n", nome_proto, vida_proto, vida_inicial_proto, escudo_proto, agilidade_proto, nivel_proto);
+          "nivel: {} (colocar quanto de xp tem e quanto falta para upar de lv)\n", nome_proto, vida_proto, vida_inicial_proto, escudo_proto, agilidade_proto, nivel_proto);
     
     switch(static_cast<short>(classe)) {
         case 1:
@@ -372,7 +367,36 @@ void protogen::protogenInspecionarPersonagem() {
             exit(0);
     }
 
-    
+    println("arma: {}\n"
+            "armadura: "
+            "tamanho da mochia: ", arma_equipada->armaGetterNome());
+}
+
+void protogen::protogenInspecionarInimigo(const inimigo *ini) {
+    print("dano: {}\n"
+            "vida: {}/{}\n"
+            "defesa: {}\n", ini->inimigoGetterDano(), ini->inimigoGetterVida(), ini->inimigoGetterVidaInicial(), ini->inimigoGetterDefesa());
+
+    if (inimigo_overtime *ini = dynamic_cast<inimigo_overtime*>(ini)) {
+        print("dano overtime: {}\n", ini->inimigoOvertimeGetterDanoOvertime());
+    }
+
+    if (inimigo_boss *ini = dynamic_cast<inimigo_boss*>(ini)) {
+        print("escudo: {}"
+              "dano do ataque secundario: {}"
+              "dano overtime do ataque secundario: {}", ini->inimigoBossGetterEscudo(), ini->inimigoBossGetterDanoAtaqueSecundario(), ini->inimigoBossGetterAtaqueSecundarioDanoOvertime());
+    }
+
+    println("\n");
+}
+
+void protogen::protogenPegarArma(arma arm) {
+    arma_equipada = &arm;
+}
+
+// continuar aqui
+void protogen::protogenFugir() {
+    if (dado(100));
 }
 
 // outros

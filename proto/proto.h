@@ -76,14 +76,14 @@ class protogen {
     void protogenBater(const arma *arm, inimigo *ini);
     void protogenDefender();
     void protogenInspecionarPersonagem();
-    void protogenInspecionarInimigo(inimigo& ini);
-    void protogenUsarItem();
-    void protogenPegarArma(/*colocar arma*/);
+    void protogenInspecionarInimigo(const inimigo *ini);
+    void protogenPegarArma(arma arm);
     void protogenPegarArmadura(/*colocar armadura*/);
+    void protogenUsarItem();
+    void protogenInspecionarItem(/*colocar item*/);
     void protogenPegarItem();
     void protogenDescartarItem();
-    void protogenInspecionarItem(/*colocar item*/);
-    void protogenSubirDeNivel(inimigo& ini);
+    void protogenSubirDeNivel();
     void protogenFugir();
     void protogenMorrer();
 

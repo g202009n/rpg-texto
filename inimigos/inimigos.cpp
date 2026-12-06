@@ -55,6 +55,10 @@ short inimigo::inimigoGetterDano() const {
     return dano_ini;
 }
 
+short inimigo::inimigoGetterVidaInicial() const {
+    return vida_inicial_ini;
+}
+
 short inimigo::inimigoGetterVida() const {
     return vida_ini;
 }
@@ -133,6 +137,10 @@ void inimigo::inimigoSetterDano(short valor) {
     dano_ini = valor;
 }
 
+void inimigo::inimigoSetterVidaInicial(short valor) {
+    vida_inicial_ini = valor;
+}
+
 void inimigo::inimigoSetterVida(short valor) {
     vida_ini = valor;
 }
@@ -196,7 +204,8 @@ void inimigo_boss::inimigoBossSetterEscudo(short valor) {
 void inimigo::atualizarDadosInimigos(inimigo& ini) {
     ini.inimigoSetterNivel(p.protogenGetterNivel() + dado(3));
     ini.inimigoSetterDano(ini.inimigoGetterDano() * std::floor(ini.inimigoGetterNivel() * 1.3));
-    ini.inimigoSetterVida(ini.inimigoGetterVida() * std::floor(ini.inimigoGetterNivel() * 1.3));
+    ini.inimigoSetterVidaInicial(ini.inimigoGetterVidaInicial() * std::floor(ini.inimigoGetterNivel() * 1.3));
+    vida_ini = vida_inicial_ini;
     ini.inimigoSetterDefesa(ini.inimigoGetterDefesa() * std::floor(ini.inimigoGetterNivel() * 1.2));
     ini.inimigoSetterExpDrop(ini.inimigoGetterExpDrop() * std::floor(ini.inimigoGetterNivel() * 1.3));
 

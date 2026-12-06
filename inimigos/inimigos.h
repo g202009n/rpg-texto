@@ -6,7 +6,8 @@ class inimigo {
     protected:
     // variaveis
     short dano_ini;
-    short vida_ini;
+    short vida_inicial_ini;
+    short vida_ini = vida_inicial_ini;
     short defesa_ini;
     short nivel_ini = 1;
     string nome_ini;
@@ -19,6 +20,7 @@ class inimigo {
     public:
     // getters
     short inimigoGetterDano() const;
+    short inimigoGetterVidaInicial() const;
     short inimigoGetterVida() const;
     short inimigoGetterDefesa() const;
     short inimigoGetterNivel() const;
@@ -42,6 +44,7 @@ class inimigo {
     
     // setters
     void inimigoSetterDano(short valor);
+    void inimigoSetterVidaInicial(short valor);
     void inimigoSetterVida(short valor);
     void inimigoSetterDefesa(short valor);
     void inimigoSetterNivel(short valor);
