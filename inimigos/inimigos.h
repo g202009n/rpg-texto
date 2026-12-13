@@ -1,6 +1,7 @@
 // incompleto
 #pragma once
 #include "../util/util.h"
+#include <memory>
 
 class inimigo {
     protected:
@@ -71,11 +72,11 @@ class inimigo {
     void inimigoMorrer();
 
     // clone
-    virtual inimigo* cloneInimigo() const;
+    virtual std::unique_ptr<inimigo> cloneInimigo() const;
     virtual ~inimigo() = default;
 
     //outros
-    void listaDeChances();
+    void arrumarListaDeInimigosPorRaridade();
 
     inimigo(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini);
@@ -95,12 +96,19 @@ class inimigo_overtime : public inimigo {
     void inimigoOvertimeSetterChanceOvertime(short valor) override;
     void inimigoOvertimeSetterDanoOvertime(short valor) override;
 
-    // clone
-    inimigo_overtime *cloneInimigoOvertime() const;
-
+    // outros
     inimigo_overtime(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini);
 };
+
+extern const inimigo rx_580;
+extern const inimigo mendigo;
+extern const inimigo normie;
+extern const inimigo_overtime furry;
+extern const inimigo_overtime cortador_de_garama;
+extern const inimigo_overtime rato;
+
+std::vector<std::unique_ptr<inimigo>> lista_inimigos;
 
 class inimigo_boss : public inimigo_overtime {
     private:
@@ -144,11 +152,12 @@ class inimigo_boss : public inimigo_overtime {
     void tipoDeAtaque(inimigo_boss& boss);
     void ataqueSecundario(inimigo_boss& boss);
 
-    // clone
-    inimigo_boss* cloneInimigoBoss() const;
-
     inimigo_boss (short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini, 
         ataque_secundario_ini ataque_sec_ini, short chance_de_estun_ini, short chance_de_desviar_ini, 
         short chance_de_defender_ini, short escudo_ini);
 };
+
+extern const inimigo_boss trator;
+extern const inimigo_boss jare;
+extern const inimigo_boss idk;

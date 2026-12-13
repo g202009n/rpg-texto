@@ -8,19 +8,21 @@ protogen p = protogen::escolherClasse();
 inimigo::inimigo(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
     short raridade_ini, short exp_drop_ini) : dano_ini(dano_ini), vida_ini(vida_ini), 
     defesa_ini(defesa_ini),  nome_ini(nome_ini), descricao_ini(descricao_ini), raridade_ini(raridade_ini), 
-    exp_drop_ini(exp_drop_ini) {}
+    exp_drop_ini(exp_drop_ini) {
+        
+    }
 
 inimigo_overtime::inimigo_overtime(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini)
     : inimigo(dano_ini, vida_ini, defesa_ini, nome_ini, descricao_ini, raridade_ini, exp_drop_ini), 
     chance_dano_overtime_ini(chance_dano_overtime_ini), dano_overtime_ini(dano_overtime_ini) {}
 
-inimigo rx_580(4, 9, 3, "rx 580", "uma rx 580 minerada ate o talo", 13, 25);
-inimigo mendigo(5, 12, 2, "mendigo", "espero q ele n tenha usado nada", 9, 30);
-inimigo normie(7, 15, 2, "normie", "uma pessoa normal", 6, 35);
-inimigo_overtime furry(9, 19, 3, "furry", "OWO", 6, 45, 30, 3);
-inimigo_overtime cortador_de_garama(12, 21, 5, "cortador de grama", "ele ameaçou cortar a sua grama", 4, 60, 40, 5);
-inimigo_overtime rato(14, 24, 5, "rato", "um rato, ele esta muito arrumado para ser de rua", 2, 69, 45, 6);
+const inimigo rx_580(4, 9, 3, "rx 580", "uma rx 580 minerada ate o talo", 13, 25);
+const inimigo mendigo(5, 12, 2, "mendigo", "espero q ele n tenha usado nada", 9, 30);
+const inimigo normie(7, 15, 2, "normie", "uma pessoa normal", 6, 35);
+const inimigo_overtime furry(9, 19, 3, "furry", "OWO", 5, 45, 30, 3);
+const inimigo_overtime cortador_de_garama(12, 21, 5, "cortador de grama", "ele ameaçou cortar a sua grama", 3, 60, 40, 5);
+const inimigo_overtime rato(14, 24, 5, "rato", "um rato, ele esta muito arrumado para ser de rua", 2, 69, 45, 6);
 
 inimigo_boss::inimigo_boss(short dano_ini, short vida_ini, short defesa_ini, string nome_ini, string descricao_ini, 
         short raridade_ini, short exp_drop_ini, short chance_dano_overtime_ini, short dano_overtime_ini, 
@@ -43,10 +45,9 @@ inimigo_boss::inimigo_boss(short dano_ini, short vida_ini, short defesa_ini, str
         }
 }
 
-inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
-inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
-inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
-
+const inimigo_boss trator(21, 50, 5, "trator", "acho bom vc n ficar perto dele", 1, 120, 0, 0, {35, 18, 65, 11}, 25, 5, 25, 11);
+const inimigo_boss jare(29, 40, 4, "jare", "a mordida dele doi um pouco, recomendo toma cuidado onde vc bota sua calda", 1, 135, 55, 4, {45, 23, 80, 6}, 15, 5, 35, 12);
+const inimigo_boss idk(20, 70, 5, "idk ;w;", "minha criatividade acabo aqui ;w;", 1, 145, 65, 7, {55, 18, 85, 7}, 20, 25, 35, 9);
 
 // funções
 
@@ -235,19 +236,26 @@ void inimigo::atualizarDadosInimigos(inimigo& ini) {
     }
 }
 
-
 // ações
 
 
 // clone
-inimigo* inimigo::cloneInimigo() const {
-    return new inimigo(*this);
+std::unique_ptr<inimigo> inimigo::cloneInimigo() const {
+    return std::make_unique<inimigo> (*this);
 }
 
-inimigo_overtime* inimigo_overtime::cloneInimigoOvertime() const {
-    return new inimigo_overtime(*this);
-}
 
-inimigo_boss* inimigo_boss::cloneInimigoBoss() const {
-    return new inimigo_boss(*this);
+// outros
+void inimigo::arrumarListaDeInimigosPorRaridade() {
+    std::unique_ptr<inimigo> inimigo_holder = nullptr;
+    
+    for (short i = 0; i < lista_inimigos.size() - 1; i++) {
+        for (short j = 0; j < lista_inimigos.size() - 1; j++) {
+            if (lista_inimigos[j]->inimigoGetterRaridade() <= lista_inimigos[j+1]->inimigoGetterRaridade()) {
+                inimigo_holder = std::move(lista_inimigos[j]);
+                lista_inimigos[j] = std::move(lista_inimigos[j+1]);
+                lista_inimigos[j+1] = std::move(inimigo_holder);
+            }
+        }
+    }
 }

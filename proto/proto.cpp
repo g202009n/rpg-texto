@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 
 static void validarInput(short num, short escolha) {
     if (cin.fail()) {
@@ -59,12 +60,20 @@ short protogen::protogenGetterTamanhoMochila() const {
     return tamanho_mochila;
 }
 
-bool protogen::protogenGetterOvertimeBoll() const {
+bool protogen::protogenGetterDanoOvertimeBoll() const {
     return dano_overtime_proto;
 }
 
 short protogen::protogenGetterProtoDanoOvertime() const {
     return dano_overtime_proto;
+}
+
+bool protogen::protogenGetterCuraOvertimeBool() const {
+    return cura_overtime_bool_proto;
+}
+
+short protogen::protogenGetterCuraOvertime() const {
+    return cura_overtime_proto;
 }
 
 bool protogen::protogenGetterStunado() const {
@@ -148,6 +157,14 @@ void protogen::protogenSetterDanoOvertime(short valor) {
     dano_overtime_proto = valor;
 }
 
+void protogen::protogenSetterCuraOvertimeBool(bool valor) {
+    cura_overtime_bool_proto = valor;
+}
+
+void protogen::protogenSetterCuraOvertime(short valor) {
+    cura_overtime_proto = valor;
+}
+
 void protogen::protogenSetterStunado(short valor) {
     stunado_proto = valor;
 }
@@ -195,16 +212,16 @@ void protogen::protogenBater(const arma *arm, inimigo *ini) {
 
             // println("você deu {} de dano {}, você {} inflingiu dano overtime no inimigo {}", dano,)
             print("você deu {} de dano", dano);
-            if (overtime_bool_proto) {
+            if (dano_overtime_bool_proto) {
                 print(" você tambem teu {} de dano over time", dano_overtime_proto);
             }
             
-            if (overtime_bool_proto) {
-                overtime_bool_proto = false;
+            if (dano_overtime_bool_proto) {
+                dano_overtime_bool_proto = false;
             }
             
             if (dado(100) <= bullshit_bag[escolha].armaGetterChanceOvertime()) {
-                overtime_bool_proto = true;
+                dano_overtime_bool_proto = true;
                 print(" alem disso foi aplicado {} de dano over time no inimigo", bullshit_bag[escolha].armaGetterDanoOvertime());
             }
 
@@ -399,6 +416,15 @@ void protogen::protogenFugir() {
     if (dado(100));
 }
 
+void protogen::protogenMorrer() {
+    if (vida_proto <= 0) {
+        vida_proto = 0;
+
+        println("você voltou a ser um clt mal remunerado agraças a um {}", inimigo_atual->inimigoGetterNome());
+        exit(0);
+    }
+}
+
 // outros
 protogen::protogen(string nome_proto, short vida_inicial_proto, short escudo_proto, short agilidade, Classe classe, 
     short variavel_classe, arma *arma_equipada) {
@@ -501,24 +527,17 @@ protogen protogen::escolherClasse() {
 }
 
 void protogen::randomizarInimigo(inimigo& ini) {
-    short gerador_inimigo = dado(13);  
+    short gerador_inimigo = dado(38);  
 
-    switch (gerador_inimigo) {
-        case 13:
-            break;  
-        case 9:
+    for (short i = 0; i < lista_inimigos.size(); i++) {
+        if (i == lista_inimigos.size() - 1) {
+            inimigo_atual = lista_inimigos[i]->cloneInimigo();
             break;
-        case 6:
+            
+        } else if (gerador_inimigo <= lista_inimigos[i+1]->inimigoGetterRaridade()) {
+            inimigo_atual = lista_inimigos[i]->cloneInimigo();
             break;
-        case 4:
-            break;
-        case 1:
-            break;
-        case 0:
-            break; 
-        default:
-            std::cerr << "\n[ERRO] falha no sorteio do inimigo";
-            exit(0);
-            break;
+            
+        }
     }
 }

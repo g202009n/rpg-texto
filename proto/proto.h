@@ -1,6 +1,7 @@
 #pragma once
 #include "../util/util.h"
 #include "../armas/armas.h"
+#include <memory>
 
 class inimigo;
 
@@ -24,15 +25,25 @@ class protogen {
     short tamanho_mochila = 5;
     // std::vector</*colocar items*/> mochila(); // .resize()
     std::vector<bullshit> bullshit_bag;
-    bool overtime_bool_proto = false;
+    
+    bool dano_overtime_bool_proto = false;
     short dano_overtime_proto;
+    bool cura_overtime_bool_proto = false;
+    short cura_overtime_proto;
+
+    // criar as funções
+    bool dano_extra_bool_proto = false;
+    short dano_extra_proto;
+    bool defesa_extra_bool_proto  = false;
+    short defesa_extra_proto;
+    
+    
     short exp = 0;
     bool stunado_proto = false;
     bool defender_proto = false;
     
     short inimigos_abatidos = 0;
-    inimigo *inimigo_atual = nullptr;
-
+    std::unique_ptr<inimigo> inimigo_atual;
     public:
     // getters
     string protogenGetterNome() const;
@@ -46,8 +57,10 @@ class protogen {
     short protogenGetterTamanhoMochila() const;
     string protogenGetterArma() const;
     string protogenGetterArmadura() const;
-    bool protogenGetterOvertimeBoll() const;
+    bool protogenGetterDanoOvertimeBoll() const;
     short protogenGetterProtoDanoOvertime() const;
+    bool protogenGetterCuraOvertimeBool() const;
+    short protogenGetterCuraOvertime() const;
     inimigo protogenGetterInimigoAtual() const;
     short protogenGetterInimigosDerrotados() const;
     bool protogenGetterStunado() const;
@@ -67,6 +80,8 @@ class protogen {
     void protogenSetterArmadura(/*colocar armadura aqui*/);
     void protogenSetterDanoOvertimeBool(bool valor);
     void protogenSetterDanoOvertime(short valor);
+    void protogenSetterCuraOvertimeBool(bool valor);
+    void protogenSetterCuraOvertime(short valor);
     void protogenSetterStunado(short valor);
     void setterInimigoAtual(inimigo *ini);
 
