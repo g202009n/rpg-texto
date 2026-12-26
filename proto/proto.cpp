@@ -2,10 +2,6 @@
 #include "proto.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
-#include <cmath>
-#include <cstdlib>
-#include <iostream>
-#include <memory>
 
 static void validarInput(short num, short escolha) {
     if (cin.fail()) {
@@ -76,6 +72,22 @@ short protogen::protogenGetterCuraOvertime() const {
     return cura_overtime_proto;
 }
 
+bool protogen::protogenGetterEscudoExtraBool() const {
+    return escudo_extra_bool_proto;
+}
+
+short protogen::protogenGetterEscudoExtra() const {
+    return escudo_extra_proto;
+}
+
+bool protogen::protogenGetterReducaoDanoBool() const {
+    return reducao_de_dano_bool_proto;
+}
+
+short protogen::protogenGetterReducaoDano() const {
+    return reducao_de_dano_proto;
+}
+
 bool protogen::protogenGetterStunado() const {
     return stunado_proto;
 }
@@ -106,7 +118,7 @@ void protogen::protogenPrint() const {
 // }
 
 void protogen::protogenBullshitBagPrint() const {
-    for (short i; i < 3; i++) {
+    for (short i = 0; i < 3; i++) {
         println("{}- {} (preço: | dano: {} | chance de dano overtime: {}% | dano overtime: {} | chance de stun: {}%)clo\n", i++, bullshit_bag[i].armaGetterNome(), bullshit_bag[i].armaGetterPrecoBullshit(), bullshit_bag[i].armaGetterDano(), bullshit_bag[i].armaGetterChanceOvertime(), bullshit_bag[i].armaGetterDanoOvertime(), bullshit_bag[i].armaGetterChanceStun());
     }
 }
@@ -163,6 +175,22 @@ void protogen::protogenSetterCuraOvertimeBool(bool valor) {
 
 void protogen::protogenSetterCuraOvertime(short valor) {
     cura_overtime_proto = valor;
+}
+
+void protogen::protogenSetterEscudoExtraBool(bool valor) {
+    reducao_de_dano_bool_proto = valor;
+}
+
+void protogen::protogenSetterEscudoExtra(short valor) {
+    reducao_de_dano_bool_proto = valor;
+}
+
+void protogen::protogenSetterReducaoDano(short valor) {
+    reducao_de_dano_proto = valor;
+}
+
+void protogen::protogenSetterReducaoDanoBool(bool valor) {
+    reducao_de_dano_bool_proto = valor;
 }
 
 void protogen::protogenSetterStunado(short valor) {
@@ -536,8 +564,8 @@ void protogen::randomizarInimigo(inimigo& ini) {
             
         } else if (gerador_inimigo <= lista_inimigos[i+1]->inimigoGetterRaridade()) {
             inimigo_atual = lista_inimigos[i]->cloneInimigo();
-            break;
             
+            break;    
         }
     }
 }

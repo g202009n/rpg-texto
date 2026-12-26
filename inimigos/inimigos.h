@@ -1,7 +1,6 @@
 // incompleto
 #pragma once
 #include "../util/util.h"
-#include <memory>
 
 class inimigo {
     protected:

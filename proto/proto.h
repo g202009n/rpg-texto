@@ -1,9 +1,7 @@
 #pragma once
 #include "../util/util.h"
 #include "../armas/armas.h"
-#include <memory>
-
-class inimigo;
+#include "../inimigos/inimigos.h"
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -34,9 +32,10 @@ class protogen {
     // criar as funções
     bool dano_extra_bool_proto = false;
     short dano_extra_proto;
-    bool defesa_extra_bool_proto  = false;
-    short defesa_extra_proto;
-    
+    bool escudo_extra_bool_proto  = false;
+    short escudo_extra_proto;
+    bool reducao_de_dano_bool_proto = false;
+    short reducao_de_dano_proto = false;
     
     short exp = 0;
     bool stunado_proto = false;
@@ -61,6 +60,12 @@ class protogen {
     short protogenGetterProtoDanoOvertime() const;
     bool protogenGetterCuraOvertimeBool() const;
     short protogenGetterCuraOvertime() const;
+
+    bool protogenGetterEscudoExtraBool() const;
+    short protogenGetterEscudoExtra() const;
+    
+    bool protogenGetterReducaoDanoBool() const;
+    short protogenGetterReducaoDano() const; 
     inimigo protogenGetterInimigoAtual() const;
     short protogenGetterInimigosDerrotados() const;
     bool protogenGetterStunado() const;
@@ -82,6 +87,12 @@ class protogen {
     void protogenSetterDanoOvertime(short valor);
     void protogenSetterCuraOvertimeBool(bool valor);
     void protogenSetterCuraOvertime(short valor);
+
+    void protogenSetterEscudoExtraBool(bool valor);
+    void protogenSetterEscudoExtra(short valor);
+    
+    void protogenSetterReducaoDanoBool(bool valor);
+    void protogenSetterReducaoDano(short valor);
     void protogenSetterStunado(short valor);
     void setterInimigoAtual(inimigo *ini);
 

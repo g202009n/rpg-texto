@@ -1,6 +1,7 @@
+#pragma once
 #include "../util/util.h"
 
-enum tipo {cura = 1, defesa = 2, ataque = 3, debuff = 4};
+enum tipo {cura = 0, defesa = 1, ataque = 2, debuff = 3};
 
 class item {
     protected:
@@ -8,7 +9,7 @@ class item {
     string nome_item;
     string descricao_item;
     string acao_item;
-    bool porcetagem_bool_item;
+    bool porcentagem_bool_item;
 
     public:
     // getters
@@ -17,7 +18,7 @@ class item {
     virtual string itemGetterAcao() const;
     virtual tipo itemGetterTipo() const;
     virtual bool itemGetterPorcentagemBool() const;
-
+    
     virtual short itemGetterCura() const;
     virtual short itemGetterCuraOvertime() const;
     virtual short itemGetterEscudoExtra() const;
@@ -27,8 +28,12 @@ class item {
     virtual short itemGetterDebuffDefesaInimigo() const;
   
     // outros
-    virtual std::unique_ptr<item> clonarItem();
+    virtual std::unique_ptr<item> clonarItem() const;
+    
+    virtual void usarItem();
+    
     virtual ~item() = default;
+    
     item(tipo tipo_de_item, string nome_item, string descricao_item, string acao_item,bool porcetagem_bool_item);
 };
 
