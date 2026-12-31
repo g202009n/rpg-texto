@@ -1,12 +1,11 @@
 #include "itens.h"
 #include "../proto/proto.h"
 #include "../inimigos/inimigos.h"
-#include <cmath>
 
 protogen p = protogen::escolherClasse();
 
 item::item(tipo tipo_item, string nome_item, string descricao_item, string acao_item,bool porcetagem_bool_item) 
-    : tipo_item(tipo_item), nome_item(nome_item), descricao_item(descricao_item), acao_item(acao_item),porcetagem_bool_item(porcetagem_bool_item) {};
+    : tipo_item(tipo_item), nome_item(nome_item), descricao_item(descricao_item), acao_item(acao_item), porcentagem_bool_item(porcetagem_bool_item) {};
 
 item_cura::item_cura(tipo tipo_item, string nome_item, string descricao_item, string acao_item, bool porcetagem_bool_item, short cura_item, short cura_overtime_item) 
     : item(tipo_item, nome_item, descricao_item, acao_item, porcetagem_bool_item), cura_item(cura_item), cura_overtime_item(cura_overtime_item) {}
@@ -93,33 +92,56 @@ void item::usarItem() {
             if (this->porcentagem_bool_item){
                 porcentagem_valor = p.protogenGetterVidaInicial()/100;
 
-                p.protogenSetterVida(p.protogenGetterVida() + (this->itemGetterCura() * porcentagem_valor));  
+                p.protogenSetterVida(p.protogenGetterVida() + (this->itemGetterCura() * porcentagem_valor)); 
+               
+                if (this->itemGetterCuraOvertime() != 0) {
+                    p.protogenSetterCuraOvertimeBool(true);
+                    p.protogenSetterCuraOvertime(this->itemGetterCuraOvertime());
+                } 
             } else {
                 p.protogenSetterVida(p.protogenGetterVida() + this->itemGetterCura());
+
+                if (this->itemGetterCuraOvertime() != 0) {
+                    p.protogenSetterCuraOvertimeBool(true);
+                    p.protogenSetterCuraOvertime(this->itemGetterCuraOvertime());
+                }
             }
 
             if (p.protogenGetterVida() > p.protogenGetterVidaInicial()) {
                 p.protogenSetterVida(p.protogenGetterVidaInicial());
             }
             
-            if (this->itemGetterCuraOvertime() != 0) {
-                p.protogenSetterCuraOvertimeBool(true);
-                p.protogenSetterCuraOvertime(this->itemGetterCuraOvertime());
-            }
-
             break;
 
         case defesa:
-            if (this->itemGetterEscudoExtra() != 0) {
-                if (this->porcentagem_bool_item) {
-                    porcentagem_bool_item = p.protogenGetterEscudo()/100;
+            if (this->itemGetterPorcentagemBool()) {
+                if (this->itemGetterEscudoExtra() != 0) {
+                    porcentagem_valor = p.protogenGetterEscudo() / 100;
 
+                    p.protogenSetterEscudoExtraBool(true);
+                    p.protogenSetterEscudoExtra(porcentagem_valor * this->itemGetterEscudoExtra());
+                }
+
+                if (this->itemGetterRecucaoDeDano() != 0) {
+                    p.protogenSetterReducaoDanoBool(true);
+                    p.protogenSetterReducaoDeDanoPorcentagemBool(true);
+                    p.protogenSetterReducaoDano(this->itemGetterRecucaoDeDano());
+                }
+            } else {
+                if (this->itemGetterEscudoExtra() != 0) {
                     p.protogenSetterEscudoExtraBool(true);
                     p.protogenSetterEscudoExtra(this->itemGetterEscudoExtra());
                 }
+
+                if (this->itemGetterRecucaoDeDano() != 0) {
+                    p.protogenSetterReducaoDanoBool(true);
+                    p.protogenSetterReducaoDeDanoPorcentagemBool(false);
+                    p.protogenSetterReducaoDano(this->itemGetterRecucaoDeDano());
+                }
             }
 
-        // continuar aqui
-        // redução de dano
+            break;
+        case ataque:
+        
     }
 }

@@ -26,16 +26,20 @@ class protogen {
     
     bool dano_overtime_bool_proto = false;
     short dano_overtime_proto;
+    
     bool cura_overtime_bool_proto = false;
+    bool cura_overtime_procentagem_bool_proto = false;
     short cura_overtime_proto;
 
-    // criar as funções
     bool dano_extra_bool_proto = false;
     short dano_extra_proto;
+    
     bool escudo_extra_bool_proto  = false;
     short escudo_extra_proto;
+    
     bool reducao_de_dano_bool_proto = false;
-    short reducao_de_dano_proto = false;
+    bool reduca_de_dano_porcentagem_bool_proto = false;
+    short reducao_de_dano_proto;
     
     short exp = 0;
     bool stunado_proto = false;
@@ -43,6 +47,8 @@ class protogen {
     
     short inimigos_abatidos = 0;
     std::unique_ptr<inimigo> inimigo_atual;
+
+    
     public:
     // getters
     string protogenGetterNome() const;
@@ -56,16 +62,21 @@ class protogen {
     short protogenGetterTamanhoMochila() const;
     string protogenGetterArma() const;
     string protogenGetterArmadura() const;
+    
     bool protogenGetterDanoOvertimeBoll() const;
     short protogenGetterProtoDanoOvertime() const;
+    
     bool protogenGetterCuraOvertimeBool() const;
+    bool protogenGetterCuraOvertimePorcentagemBool() const;
     short protogenGetterCuraOvertime() const;
 
     bool protogenGetterEscudoExtraBool() const;
     short protogenGetterEscudoExtra() const;
     
     bool protogenGetterReducaoDanoBool() const;
+    bool porotogenGetterReducaoDanoPorcentagemBool() const;
     short protogenGetterReducaoDano() const; 
+    
     inimigo protogenGetterInimigoAtual() const;
     short protogenGetterInimigosDerrotados() const;
     bool protogenGetterStunado() const;
@@ -83,16 +94,21 @@ class protogen {
     void protogenSetterVariavelClasse(short valor);
     void protogenSetterArma(/*colocar arma aqui*/);
     void protogenSetterArmadura(/*colocar armadura aqui*/);
+    
     void protogenSetterDanoOvertimeBool(bool valor);
     void protogenSetterDanoOvertime(short valor);
+
     void protogenSetterCuraOvertimeBool(bool valor);
+    void protogenSetterCuraOvertimePorcentagemBool(bool valor);
     void protogenSetterCuraOvertime(short valor);
 
     void protogenSetterEscudoExtraBool(bool valor);
     void protogenSetterEscudoExtra(short valor);
     
     void protogenSetterReducaoDanoBool(bool valor);
+    void protogenSetterReducaoDeDanoPorcentagemBool(bool valor);
     void protogenSetterReducaoDano(short valor);
+    
     void protogenSetterStunado(short valor);
     void setterInimigoAtual(inimigo *ini);
 

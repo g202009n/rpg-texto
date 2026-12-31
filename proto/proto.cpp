@@ -68,6 +68,10 @@ bool protogen::protogenGetterCuraOvertimeBool() const {
     return cura_overtime_bool_proto;
 }
 
+bool protogen::protogenGetterCuraOvertimePorcentagemBool() const {
+    return cura_overtime_procentagem_bool_proto;
+}
+
 short protogen::protogenGetterCuraOvertime() const {
     return cura_overtime_proto;
 }
@@ -82,6 +86,10 @@ short protogen::protogenGetterEscudoExtra() const {
 
 bool protogen::protogenGetterReducaoDanoBool() const {
     return reducao_de_dano_bool_proto;
+}
+
+bool protogen::porotogenGetterReducaoDanoPorcentagemBool() const {
+    return reduca_de_dano_porcentagem_bool_proto;
 }
 
 short protogen::protogenGetterReducaoDano() const {
@@ -173,6 +181,10 @@ void protogen::protogenSetterCuraOvertimeBool(bool valor) {
     cura_overtime_bool_proto = valor;
 }
 
+void protogen::protogenSetterCuraOvertimePorcentagemBool(bool valor) {
+    cura_overtime_procentagem_bool_proto  = valor;
+}
+
 void protogen::protogenSetterCuraOvertime(short valor) {
     cura_overtime_proto = valor;
 }
@@ -187,6 +199,10 @@ void protogen::protogenSetterEscudoExtra(short valor) {
 
 void protogen::protogenSetterReducaoDano(short valor) {
     reducao_de_dano_proto = valor;
+}
+
+void protogen::protogenSetterReducaoDeDanoPorcentagemBool(bool valor) {
+    reducao_de_dano_bool_proto = valor;
 }
 
 void protogen::protogenSetterReducaoDanoBool(bool valor) {
