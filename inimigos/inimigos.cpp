@@ -88,6 +88,30 @@ short inimigo::inimigoGetterExpDrop() const {
     return exp_drop_ini;
 }
 
+bool inimigo::inimigoGetterDebuffDanoBool() const {
+    return debuff_de_dano_bool_ini;
+}
+
+bool inimigo::inimigoGetterDebuffDanoPorcentagemBool() const {
+    return debuff_de_dano_porcentagem_bool_ini;
+}
+
+short inimigo::inimigoGetterDebuffDano() const {
+    return debuff_de_dano_ini;
+}
+
+bool inimigo::inimigoGetterDebuffDefesaBool() const {
+    return debuff_de_defesa_bool_ini;
+}
+
+bool inimigo::inimigoGetterDebuffDefesaPorcentagemBool() const {
+    return debuff_de_defesa_porcentagem_bool_ini;
+}
+
+short inimigo::inimigoGetterDebuffDefesa() const {
+    return debuff_de_defesa_ini;
+}
+
 bool inimigo::inimigoGetterStunado() const {
     return stunado_ini;
 }
@@ -156,6 +180,30 @@ void inimigo::inimigoSetterNivel(short valor) {
 
 void inimigo::inimigoSetterExpDrop(short valor) {
     exp_drop_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDanoBool(bool valor) {
+    debuff_de_dano_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDanoPorcentagemBool(bool valor) {
+    debuff_de_dano_porcentagem_bool_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDano(short valor) {
+    debuff_de_dano_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDefesaBool(bool valor) {
+    debuff_de_defesa_bool_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDefesaPorcentagemBool(bool valor) {
+    debuff_de_defesa_porcentagem_bool_ini = valor;
+}
+
+void inimigo::inimigoSetterDebuffDefesa(short valor) {
+    debuff_de_defesa_ini = valor;
 }
 
 void inimigo::inimigoSetterStunado(bool valor) {

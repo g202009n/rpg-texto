@@ -15,6 +15,14 @@ class inimigo {
     short raridade_ini;
     short exp_drop_ini;
 
+    bool debuff_de_dano_bool_ini = false;
+    bool debuff_de_dano_porcentagem_bool_ini = false;
+    short debuff_de_dano_ini;
+
+    bool debuff_de_defesa_bool_ini = false;
+    bool debuff_de_defesa_porcentagem_bool_ini = false;
+    short debuff_de_defesa_ini;
+
     bool stunado_ini = false;
     
     public:
@@ -29,6 +37,14 @@ class inimigo {
     short inimigoGetterRaridade() const;
     short inimigoGetterExpDrop() const;
     bool inimigoGetterStunado() const;
+
+    bool inimigoGetterDebuffDanoBool() const;
+    bool inimigoGetterDebuffDanoPorcentagemBool() const;
+    short inimigoGetterDebuffDano() const;
+
+    bool inimigoGetterDebuffDefesaBool() const;
+    bool inimigoGetterDebuffDefesaPorcentagemBool() const;
+    short inimigoGetterDebuffDefesa() const;
 
     virtual short inimigoOvertimeGetterChanceOvertime() const;
     virtual short inimigoOvertimeGetterDanoOvertime() const;
@@ -49,6 +65,14 @@ class inimigo {
     void inimigoSetterDefesa(short valor);
     void inimigoSetterNivel(short valor);
     void inimigoSetterExpDrop(short valor);
+
+    void inimigoSetterDebuffDanoBool(bool valor);
+    void inimigoSetterDebuffDanoPorcentagemBool(bool valor);
+    void inimigoSetterDebuffDano(short valor);
+
+    void inimigoSetterDebuffDefesaBool(bool valor);
+    void inimigoSetterDebuffDefesaPorcentagemBool(bool valor);
+    void inimigoSetterDebuffDefesa(short valor);
     
     void inimigoSetterStunado(bool valor);
     void atualizarDadosInimigos(inimigo& ini);

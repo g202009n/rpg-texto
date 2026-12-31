@@ -48,6 +48,10 @@ Classe protogen::protogenGetterClasse() const {
     return classe;
 }
 
+arma* protogen::protogenGetterArma() const {
+    return arma_equipada;
+}
+
 short protogen::protogenGetterVariavelClasse() const {
     return variavel_classe;
 }
@@ -76,6 +80,18 @@ short protogen::protogenGetterCuraOvertime() const {
     return cura_overtime_proto;
 }
 
+bool protogen::protogenGetterDanoExtraBool() const {
+    return dano_extra_bool_proto;
+}
+
+bool protogen::protogenGetterDanoExtraPorcentagemBool() const {
+    return dano_extra_porcentagem_bool_proto;
+}
+
+short protogen::protogenGetterDanoExtra() const {
+    return dano_extra_proto;
+}
+
 bool protogen::protogenGetterEscudoExtraBool() const {
     return escudo_extra_bool_proto;
 }
@@ -88,7 +104,7 @@ bool protogen::protogenGetterReducaoDanoBool() const {
     return reducao_de_dano_bool_proto;
 }
 
-bool protogen::porotogenGetterReducaoDanoPorcentagemBool() const {
+bool protogen::protogenGetterReducaoDanoPorcentagemBool() const {
     return reduca_de_dano_porcentagem_bool_proto;
 }
 
@@ -187,6 +203,18 @@ void protogen::protogenSetterCuraOvertimePorcentagemBool(bool valor) {
 
 void protogen::protogenSetterCuraOvertime(short valor) {
     cura_overtime_proto = valor;
+}
+
+void protogen::protogenSetterDanoExtraBool(bool valor) {
+    dano_extra_proto = valor;
+}
+
+void protogen::protogenSetterDanoExtraPorcentagemBool(bool valor) {
+    dano_extra_porcentagem_bool_proto = valor;
+}
+
+void protogen::protogenSetterDanoExtra(short valor) {
+    dano_extra_bool_proto = valor;
 }
 
 void protogen::protogenSetterEscudoExtraBool(bool valor) {

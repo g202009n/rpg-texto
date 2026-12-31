@@ -2,6 +2,7 @@
 #include "../util/util.h"
 #include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <memory>
 
 enum Classe {silly = 0, random_bullshit = 1, sniper = 2, indeciso = 3};
 
@@ -32,6 +33,7 @@ class protogen {
     short cura_overtime_proto;
 
     bool dano_extra_bool_proto = false;
+    bool dano_extra_porcentagem_bool_proto = false;
     short dano_extra_proto;
     
     bool escudo_extra_bool_proto  = false;
@@ -58,9 +60,9 @@ class protogen {
     short protogenGetterAgilidade() const;
     short protogenGetterNivel() const;
     Classe protogenGetterClasse() const;
+    arma* protogenGetterArma() const;
     short protogenGetterVariavelClasse() const;
     short protogenGetterTamanhoMochila() const;
-    string protogenGetterArma() const;
     string protogenGetterArmadura() const;
     
     bool protogenGetterDanoOvertimeBoll() const;
@@ -70,11 +72,15 @@ class protogen {
     bool protogenGetterCuraOvertimePorcentagemBool() const;
     short protogenGetterCuraOvertime() const;
 
+    bool protogenGetterDanoExtraBool() const;
+    bool protogenGetterDanoExtraPorcentagemBool() const;
+    short protogenGetterDanoExtra() const;
+    
     bool protogenGetterEscudoExtraBool() const;
     short protogenGetterEscudoExtra() const;
     
     bool protogenGetterReducaoDanoBool() const;
-    bool porotogenGetterReducaoDanoPorcentagemBool() const;
+    bool protogenGetterReducaoDanoPorcentagemBool() const;
     short protogenGetterReducaoDano() const; 
     
     inimigo protogenGetterInimigoAtual() const;
@@ -101,6 +107,10 @@ class protogen {
     void protogenSetterCuraOvertimeBool(bool valor);
     void protogenSetterCuraOvertimePorcentagemBool(bool valor);
     void protogenSetterCuraOvertime(short valor);
+
+    void protogenSetterDanoExtraBool(bool valor);
+    void protogenSetterDanoExtraPorcentagemBool(bool valor);
+    void protogenSetterDanoExtra(short valor);
 
     void protogenSetterEscudoExtraBool(bool valor);
     void protogenSetterEscudoExtra(short valor);

@@ -1,6 +1,8 @@
 #pragma once
 #include "../util/util.h"
 
+class inimigo;
+
 enum tipo {cura = 0, defesa = 1, ataque = 2, debuff = 3};
 
 class item {
@@ -13,11 +15,11 @@ class item {
 
     public:
     // getters
-    virtual string itemGetterNome() const;
-    virtual string itemGetterDescricao() const;
-    virtual string itemGetterAcao() const;
-    virtual tipo itemGetterTipo() const;
-    virtual bool itemGetterPorcentagemBool() const;
+    string itemGetterNome() const;
+    string itemGetterDescricao() const;
+    string itemGetterAcao() const;
+    tipo itemGetterTipo() const;
+    bool itemGetterPorcentagemBool() const;
     
     virtual short itemGetterCura() const;
     virtual short itemGetterCuraOvertime() const;
@@ -30,7 +32,7 @@ class item {
     // outros
     virtual std::unique_ptr<item> clonarItem() const;
     
-    virtual void usarItem();
+    void usarItem(std::unique_ptr<inimigo > ini);
     
     virtual ~item() = default;
     
@@ -38,7 +40,7 @@ class item {
 };
 
 class item_cura : public item {
-    protected:
+    private:
     short cura_item;
     short cura_overtime_item;
 
@@ -51,7 +53,7 @@ class item_cura : public item {
 };
 
 class item_defesa : public item {
-    protected:
+    private:
     short escudo_extra_item;
     short reducao_dano_item;
 
@@ -64,7 +66,7 @@ class item_defesa : public item {
 };
 
 class item_ataque : public item {
-    protected:
+    private:
     short dano_extra_item;
 
     public:
@@ -75,7 +77,7 @@ class item_ataque : public item {
 };
 
 class item_debuff : public item {
-    protected:
+    private:
     short debuff_dano_inimigo_item;
     short debuff_defesa_inimigo_item;
 

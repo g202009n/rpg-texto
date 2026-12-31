@@ -1,10 +1,12 @@
 #include "itens.h"
 #include "../proto/proto.h"
+#include "../armas/armas.h"
 #include "../inimigos/inimigos.h"
+#include <memory>
 
 protogen p = protogen::escolherClasse();
 
-item::item(tipo tipo_item, string nome_item, string descricao_item, string acao_item,bool porcetagem_bool_item) 
+item::item(tipo tipo_item, string nome_item, string descricao_item, string acao_item,bool porcetagem_bool_item)
     : tipo_item(tipo_item), nome_item(nome_item), descricao_item(descricao_item), acao_item(acao_item), porcentagem_bool_item(porcetagem_bool_item) {};
 
 item_cura::item_cura(tipo tipo_item, string nome_item, string descricao_item, string acao_item, bool porcetagem_bool_item, short cura_item, short cura_overtime_item) 
@@ -84,10 +86,10 @@ std::unique_ptr<item> item::clonarItem() const {
     return std::make_unique<item> (*this);
 }
 
-void item::usarItem() {
+void item::usarItem(std::unique_ptr<inimigo > ini) {
     short porcentagem_valor;
     
-    switch(tipo_item) {
+    switch(this->itemGetterTipo()) {
         case cura:
             if (this->porcentagem_bool_item){
                 porcentagem_valor = p.protogenGetterVidaInicial()/100;
@@ -142,6 +144,48 @@ void item::usarItem() {
 
             break;
         case ataque:
-        
+            if (this->itemGetterPorcentagemBool()) {
+                p.protogenGetterArma()->armaGetterDano() / 100;
+                p.protogenSetterDanoExtraBool(true);
+                p.protogenSetterDanoExtraPorcentagemBool(true);
+                p.protogenSetterDanoExtra(this->itemGetterDanoExtra());
+            } else {
+                p.protogenSetterDanoExtraBool(true);
+                p.protogenSetterDanoExtraPorcentagemBool(false);
+                p.protogenSetterDanoExtra(this->itemGetterDanoExtra());
+            }
+
+            break;
+        case debuff:
+            if (this->itemGetterPorcentagemBool()) {
+                if (this->itemGetterDebuffDanoInimigo() != 0) {
+                    ini->inimigoSetterDebuffDanoBool(true);
+                    ini->inimigoSetterDebuffDanoPorcentagemBool(true);
+                    ini->inimigoSetterDebuffDano(this->itemGetterDebuffDanoInimigo());
+                }
+
+                if (this->itemGetterDebuffDefesaInimigo() != 0) {
+                    ini->inimigoSetterDebuffDefesaBool(true);
+                    ini->inimigoSetterDebuffDefesaPorcentagemBool(true);
+                    ini->inimigoSetterDebuffDefesa(this->itemGetterDebuffDefesaInimigo());
+                }
+            } else {
+                if (this->itemGetterDebuffDanoInimigo() != 0) {
+                    ini->inimigoSetterDebuffDanoBool(true);
+                    ini->inimigoSetterDebuffDanoPorcentagemBool(false);
+                    ini->inimigoSetterDebuffDano(this->itemGetterDebuffDanoInimigo());
+                }
+
+                if (this->itemGetterDebuffDefesaInimigo() != 0) {
+                    ini->inimigoSetterDebuffDefesaBool(true);
+                    ini->inimigoSetterDebuffDefesaPorcentagemBool(true);
+                    ini->inimigoSetterDebuffDefesa(this->itemGetterDebuffDefesaInimigo());
+                }
+            }
+
+            break;
+        default:
+            std::cerr << "[ERRO] erro no uso do item";
+            exit(0);
     }
 }
